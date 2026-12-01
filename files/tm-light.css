@@ -1,0 +1,1124 @@
+/* ============================================================
+   篮坛经理人 · 浅色主题（TM / 教练对战 / 抽卡 / 排行榜）
+   加载顺序：ui-theme-generated.css → ui-theme-light.css → 本文件
+   目的：把战术大师（TM）体系里硬编码的深色面板改成浅色，
+         与 Lamps 的浅色手机背景面板保持一致。
+   注意：只覆盖颜色/阴影，不改布局与尺寸。
+   ============================================================ */
+
+/* ---------- 0. 页面级底座 ---------- */
+html body .tm-mode-select,
+html body .tm-draw-page,
+html body .tm-pack-page {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* 模式选择页：浅色渐变 + 极淡金色网格 */
+html.qp-mode-select-lock,
+html.qp-mode-select-lock body {
+	background: #eef1f5 !important;
+}
+html body .tm-mode-select {
+	color: #101317 !important;
+	background:
+		radial-gradient(circle at 50% 18%, rgba(255, 200, 80, 0.28), transparent 40%),
+		linear-gradient(145deg, #fbfcfe 0%, #eef2f7 58%, #e4eaf2 100%) !important;
+}
+html body .tm-mode-select::before {
+	opacity: 0.5 !important;
+	background:
+		linear-gradient(rgba(154, 107, 0, 0.10) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(154, 107, 0, 0.10) 1px, transparent 1px) !important;
+	background-size: 72px 72px !important;
+	mask-image: radial-gradient(circle at center, #000, transparent 76%) !important;
+	-webkit-mask-image: radial-gradient(circle at center, #000, transparent 76%) !important;
+}
+html body .tm-mode-mono {
+	color: #8a5f00 !important;
+	border-color: rgba(180, 130, 20, 0.5) !important;
+	background: rgba(255, 255, 255, 0.72) !important;
+	box-shadow: 0 0 36px rgba(255, 200, 80, 0.28) !important;
+}
+html body .tm-mode-en {
+	color: #8a5f00 !important;
+}
+html body .tm-mode-brand h1 {
+	color: #101317 !important;
+	text-shadow: none !important;
+}
+html body .tm-mode-card {
+	color: #101317 !important;
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	box-shadow: inset 0 1px 0 #ffffff, 0 14px 32px rgba(16, 23, 32, 0.10) !important;
+}
+html body .tm-mode-card:hover,
+html body .tm-mode-card:focus-visible {
+	border-color: rgba(180, 130, 20, 0.55) !important;
+	box-shadow: inset 0 1px 0 #ffffff, 0 18px 40px rgba(16, 23, 32, 0.16) !important;
+}
+html body .tm-mode-card-primary {
+	border-color: rgba(180, 130, 20, 0.32) !important;
+	background:
+		linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.84) 46%, rgba(255, 255, 255, 0.42) 100%),
+		url("../img/tacticsmaster/mode-tactics.webp") center / cover no-repeat !important;
+}
+html body .tm-mode-card-muted {
+	color: #101317 !important;
+	border-color: rgba(99, 179, 217, 0.35) !important;
+	background:
+		linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.46) 100%),
+		url("../img/tacticsmaster/mode-manager.webp") center / cover no-repeat !important;
+}
+html body .tm-mode-card-career {
+	color: #101317 !important;
+	border-color: rgba(180, 130, 20, 0.30) !important;
+	background:
+		linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 48%, rgba(255, 255, 255, 0.48) 100%),
+		url("../img/career/mode-career.jpg") center / cover no-repeat !important;
+}
+html body .tm-mode-card-title {
+	color: #101317 !important;
+	text-shadow: none !important;
+}
+html body .tm-mode-card-desc {
+	color: #3c4552 !important;
+	text-shadow: none !important;
+}
+html body .tm-mode-card-soon {
+	filter: saturate(0.55) !important;
+	border-color: rgba(16, 23, 32, 0.18) !important;
+}
+html body .tm-mode-card-soon .tm-mode-card-title {
+	color: #5b6475 !important;
+}
+html body .tm-mode-card-badge {
+	border-color: rgba(16, 23, 32, 0.16) !important;
+	background: rgba(255, 255, 255, 0.78) !important;
+	color: #5b6475 !important;
+}
+
+/* ---------- 1. 教练对战大厅 ---------- */
+html body .tm-lobby-page {
+	--tm-lobby-ink: #101317 !important;
+	--tm-lobby-muted: #5b6475 !important;
+	--tm-lobby-dim: #7a8494 !important;
+	--tm-lobby-line: rgba(16, 23, 32, 0.10) !important;
+	--tm-lobby-gold: #9a6b00 !important;
+	--tm-lobby-green: #1f8a5b !important;
+	--tm-lobby-red: #c0392b !important;
+	color: var(--tm-lobby-ink) !important;
+}
+
+html body .tm-lobby-hero {
+	border-color: rgba(180, 130, 20, 0.22) !important;
+	background:
+		radial-gradient(circle at 92% 0%, rgba(255, 201, 74, 0.24), transparent 42%),
+		radial-gradient(circle at 0% 100%, rgba(44, 120, 180, 0.10), transparent 48%),
+		linear-gradient(160deg, #ffffff 0%, #f6f8fc 100%) !important;
+	box-shadow: 0 10px 26px rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-lobby-hero::after {
+	border-color: rgba(16, 23, 32, 0.06) !important;
+	box-shadow: 0 0 0 26px rgba(16, 23, 32, 0.02) !important;
+}
+html body .tm-lobby-hero-player img,
+html body .tm-lobby-hero-player > span {
+	border-color: rgba(154, 107, 0, 0.35) !important;
+	background: #ffffff !important;
+}
+html body .tm-lobby-hero-player > span {
+	color: var(--tm-lobby-gold) !important;
+}
+html body .tm-lobby-hero-stats small {
+	color: var(--tm-lobby-dim) !important;
+}
+
+html body .tm-lobby-opponent {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: linear-gradient(160deg, #ffffff 0%, #f4f7fb 100%) !important;
+	box-shadow: 0 10px 24px rgba(16, 23, 32, 0.07) !important;
+}
+html body .tm-lobby-coach-avatar {
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	background: #e8eef6 !important;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65) !important;
+}
+
+html body .tm-lobby-starter {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: #ffffff !important;
+}
+html body .tm-lobby-starter:hover {
+	border-color: rgba(180, 130, 20, 0.45) !important;
+	background: #fffbef !important;
+}
+html body .tm-lobby-starter-mergeable {
+	border-color: rgba(31, 138, 91, 0.32) !important;
+	background: rgba(31, 138, 91, 0.06) !important;
+}
+html body .tm-lobby-starter-picture {
+	background: radial-gradient(circle at 50% 25%, #dbe6f5 0%, #eef2f8 72%) !important;
+}
+html body .tm-lobby-starter-star {
+	background: rgba(255, 255, 255, 0.9) !important;
+	color: #8a5f00 !important;
+	box-shadow: 0 1px 4px rgba(16, 23, 32, 0.18) !important;
+}
+
+html body .tm-lobby-collection-missing {
+	background: #eef2f7 !important;
+	color: #6b7687 !important;
+}
+html body .tm-lobby-collection-owned {
+	background: rgba(52, 120, 190, 0.12) !important;
+	color: #2d6ea8 !important;
+}
+html body .tm-lobby-collection-mergeable {
+	background: rgba(31, 138, 91, 0.12) !important;
+	color: #1f8a5b !important;
+}
+
+html body .tm-lobby-challenge.secondary {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: #ffffff !important;
+	color: var(--tm-lobby-ink) !important;
+}
+html body .tm-lobby-error,
+html body .tm-onboarding-error {
+	border-color: rgba(192, 57, 43, 0.28) !important;
+	background: rgba(192, 57, 43, 0.08) !important;
+	color: #b02a20 !important;
+}
+
+html body .tm-lobby-played {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: #ffffff !important;
+}
+html body .tm-lobby-played-badge.won {
+	background: rgba(31, 138, 91, 0.14) !important;
+	color: #1f8a5b !important;
+	box-shadow: inset 0 0 0 1px rgba(31, 138, 91, 0.28) !important;
+}
+html body .tm-lobby-played-badge.lost {
+	background: rgba(192, 57, 43, 0.12) !important;
+	color: #b02a20 !important;
+	box-shadow: inset 0 0 0 1px rgba(192, 57, 43, 0.24) !important;
+}
+html body .tm-lobby-pending {
+	border-color: rgba(180, 130, 20, 0.35) !important;
+	background: linear-gradient(110deg, rgba(255, 201, 74, 0.22), rgba(255, 201, 74, 0.06)) !important;
+}
+html body .tm-lobby-recent {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: #ffffff !important;
+}
+html body .tm-lobby-recent-list a {
+	border-top-color: rgba(16, 23, 32, 0.07) !important;
+}
+html body .tm-lobby-skeleton {
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	background: #f2f5f9 !important;
+}
+html body .tm-lobby-skeleton > span {
+	background: rgba(16, 23, 32, 0.07) !important;
+}
+html body .tm-lobby-skeleton i {
+	background: rgba(16, 23, 32, 0.05) !important;
+}
+
+html body .tm-onboarding-card,
+html body .tm-onboarding-graduation {
+	border-color: rgba(31, 138, 91, 0.26) !important;
+	background:
+		radial-gradient(circle at 100% 0%, rgba(97, 214, 163, 0.18), transparent 42%),
+		#ffffff !important;
+}
+html body .tm-onboarding-track span {
+	background: rgba(16, 23, 32, 0.09) !important;
+}
+html body .tm-onboarding-action,
+html body .tm-onboarding-graduation > button {
+	color: #ffffff !important;
+}
+html body .tm-onboarding-footer button {
+	color: #5b6475 !important;
+}
+
+/* ---------- 2. 排行榜 / 我的排名 ---------- */
+html body .tm-rank {
+	color: #101317 !important;
+}
+html body .tm-rank-mine {
+	border-color: rgba(180, 130, 20, 0.38) !important;
+	background: linear-gradient(135deg, rgba(255, 203, 59, 0.24), rgba(255, 203, 59, 0.07)) !important;
+}
+html body .tm-rank-mine-badge {
+	color: #8a5f00 !important;
+	border-color: rgba(180, 130, 20, 0.42) !important;
+}
+html body .tm-rank-mine-rank {
+	color: #8a5f00 !important;
+}
+html body .tm-rank-mine-rec {
+	color: #5b6475 !important;
+}
+html body .tm-rank-mine-rec b {
+	color: #101317 !important;
+}
+html body .tm-rank-tabs button {
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	background: #ffffff !important;
+	color: #5b6475 !important;
+}
+html body .tm-rank-tabs button.active {
+	background: rgba(255, 203, 59, 0.24) !important;
+	border-color: rgba(180, 130, 20, 0.48) !important;
+	color: #8a5f00 !important;
+}
+html body .tm-rank-note {
+	color: #7a8494 !important;
+}
+html body .tm-rank-state {
+	color: #5b6475 !important;
+}
+html body .tm-rank-state p {
+	color: #101317 !important;
+}
+html body .tm-rank-state button {
+	border-color: rgba(180, 130, 20, 0.48) !important;
+	background: rgba(255, 203, 59, 0.20) !important;
+	color: #8a5f00 !important;
+}
+html body .tm-rank-err {
+	color: #c0392b !important;
+}
+html body .tm-rank-row {
+	background: #ffffff !important;
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	box-shadow: 0 1px 2px rgba(16, 23, 32, 0.04) !important;
+}
+html body .tm-rank-row.is-me {
+	background: rgba(255, 203, 59, 0.16) !important;
+	border-color: rgba(180, 130, 20, 0.42) !important;
+}
+html body .tm-rank-num {
+	color: #5b6475 !important;
+	background: #eef2f7 !important;
+}
+html body .tm-rank-num.top1 {
+	color: #2a1c00 !important;
+	background: #ffcb3b !important;
+}
+html body .tm-rank-ava {
+	background: #e9eef6 !important;
+	color: #5b6475 !important;
+}
+html body .tm-rank-name {
+	color: #101317 !important;
+}
+html body .tm-rank-metag {
+	color: #8a5f00 !important;
+}
+html body .tm-rank-wins {
+	color: #5b6475 !important;
+}
+html body .tm-rank-wins b {
+	color: #101317 !important;
+}
+html body .tm-rank-rate {
+	color: #7a8494 !important;
+}
+
+html body .tm-myrank-item {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: #ffffff !important;
+}
+html body .tm-myrank-item.active {
+	border-color: rgba(180, 130, 20, 0.5) !important;
+	background: rgba(255, 203, 59, 0.16) !important;
+}
+html body .tm-myrank-label,
+html body .tm-myrank-wins {
+	color: var(--qp-text-dim, #5b6475) !important;
+}
+html body .tm-myrank-rank {
+	color: #101317 !important;
+}
+html body .tm-myrank-item.active .tm-myrank-rank {
+	color: #8a5f00 !important;
+}
+html body .tm-myrank-rank.empty {
+	color: #7a8494 !important;
+}
+html body .tm-myrank-wins b {
+	color: #101317 !important;
+}
+
+/* ---------- 3. 抽卡翻牌页 ---------- */
+html body .tm-draw-page {
+	background:
+		radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 203, 59, 0.20), transparent 60%),
+		radial-gradient(ellipse 70% 45% at 50% 105%, rgba(120, 80, 255, 0.08), transparent 65%),
+		#eef1f5 !important;
+	color: #101317 !important;
+}
+html body .tm-draw-title {
+	background: linear-gradient(120deg, #a06b00, #d29a1a 55%, #a06b00) !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	color: transparent !important;
+}
+html body .tm-draw-sub {
+	color: #5b6475 !important;
+}
+html body .tm-draw-card {
+	box-shadow: none !important;
+}
+html body .tm-draw-card-front {
+	background: linear-gradient(165deg, #ffffff, #f3f6fb 60%, #eef2f8) !important;
+	border-color: rgba(180, 130, 20, 0.35) !important;
+	box-shadow: 0 8px 24px rgba(16, 23, 32, 0.14) !important;
+}
+html body .tm-draw-card-face {
+	background: #e9eef6 !important;
+}
+html body .tm-draw-card-name {
+	color: #101317 !important;
+}
+html body .tm-draw-card-pos {
+	color: #5b6475 !important;
+}
+html body .tm-draw-card-ovr {
+	color: #8a5f00 !important;
+}
+html body .tm-draw-card-back {
+	background:
+		radial-gradient(circle at 50% 42%, rgba(255, 203, 59, 0.30), transparent 58%),
+		linear-gradient(160deg, #ffffff, #f2f5fa) !important;
+	border-color: rgba(180, 130, 20, 0.28) !important;
+}
+html body .tm-draw-card-back-mark {
+	background: linear-gradient(120deg, #a06b00, #d29a1a 55%, #a06b00) !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	color: transparent !important;
+}
+html body .tm-draw-card-back-label {
+	color: #7a8494 !important;
+}
+html body .tm-draw-cta.ghost {
+	border-color: rgba(16, 23, 32, 0.22) !important;
+	color: #3c4552 !important;
+}
+html body .tm-draw-cta.tm-draw-ad-entry small {
+	color: rgba(138, 95, 0, 0.72) !important;
+}
+html body .tm-draw-result-text {
+	color: #3c4552 !important;
+}
+html body .tm-draw-result-gold {
+	color: #8a5f00 !important;
+}
+html body .tm-draw-result-note,
+html body .tm-draw-hint {
+	color: #7a8494 !important;
+}
+html body .tm-draw-loading {
+	color: #5b6475 !important;
+}
+html body .tm-draw-err {
+	color: #c0392b !important;
+}
+html body .tm-draw-claimed {
+	border-color: rgba(180, 130, 20, 0.30) !important;
+	background: rgba(255, 203, 59, 0.14) !important;
+}
+html body .tm-draw-claimed > span {
+	color: #5b6475 !important;
+}
+html body .tm-draw-claimed > strong {
+	color: #101317 !important;
+}
+html body .tm-draw-claimed > b {
+	color: #8a5f00 !important;
+}
+
+/* ---------- 4. 卡包 / 资料篇 ---------- */
+html body .tm-pack-page {
+	background:
+		radial-gradient(ellipse 80% 32% at 50% 0%, rgba(255, 201, 74, 0.20), transparent 70%),
+		#eef1f5 !important;
+	color: #101317 !important;
+}
+html body .tm-pack-hero {
+	border-color: rgba(180, 130, 20, 0.25) !important;
+	background:
+		radial-gradient(circle at 100% 0%, rgba(255, 201, 74, 0.26), transparent 42%),
+		linear-gradient(145deg, #ffffff, #f4f7fb) !important;
+}
+html body .tm-pack-back {
+	color: #5b6475 !important;
+}
+html body .tm-pack-back:hover {
+	color: #8a5f00 !important;
+}
+html body .tm-pack-kicker,
+html body .tm-pack-card-kicker {
+	color: #7a8494 !important;
+}
+html body .tm-pack-hero h1 {
+	color: #8a5f00 !important;
+}
+html body .tm-pack-hero p,
+html body .tm-pack-section-head p,
+html body .tm-pack-library-title p,
+html body .tm-era-head p {
+	color: #5b6475 !important;
+}
+html body .tm-pack-free,
+html body .tm-era-card {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background: #ffffff !important;
+	box-shadow: 0 10px 26px rgba(16, 23, 32, 0.07) !important;
+}
+html body .tm-pack-section-head h2,
+html body .tm-pack-library-title h2,
+html body .tm-era-head h2 {
+	color: #101317 !important;
+}
+html body .tm-era-head h2 {
+	color: #8a5f00 !important;
+}
+html body .tm-pack-primary:disabled,
+html body .tm-era-draw-btn:disabled {
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	background: #eef2f7 !important;
+	color: #8e99aa !important;
+}
+html body .tm-pack-primary.ghost {
+	border-color: rgba(180, 130, 20, 0.42) !important;
+	color: #8a5f00 !important;
+}
+html body .tm-pack-primary.ghost:disabled {
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	color: #8e99aa !important;
+}
+html body .tm-pack-reason {
+	background: #f2f5fa !important;
+	color: #5b6475 !important;
+}
+html body .tm-pack-five-card,
+html body .tm-era-five-card {
+	border-color: rgba(180, 130, 20, 0.26) !important;
+	background: linear-gradient(165deg, #ffffff, #f4f7fb) !important;
+}
+html body .tm-pack-five-photo,
+html body .tm-era-five-photo {
+	background: radial-gradient(circle at 50% 25%, #dbe6f5, #eef2f8 72%) !important;
+}
+html body .tm-era-five-fallback {
+	color: #3c4552 !important;
+}
+html body .tm-pack-five-name,
+html body .tm-era-five-name {
+	color: #101317 !important;
+}
+html body .tm-pack-five-meta span,
+html body .tm-era-five-meta span {
+	color: #5b6475 !important;
+}
+html body .tm-pack-five-meta b,
+html body .tm-era-five-meta b {
+	color: #8a5f00 !important;
+}
+html body .tm-pack-card {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	background:
+		radial-gradient(circle at 100% 0%, rgba(255, 201, 74, 0.20), transparent 42%),
+		linear-gradient(150deg, #ffffff, #f5f8fc) !important;
+}
+html body .tm-pack-card-china {
+	background:
+		radial-gradient(circle at 100% 0%, rgba(255, 108, 87, 0.16), transparent 42%),
+		linear-gradient(150deg, #ffffff, #fbf6f5) !important;
+}
+html body .tm-pack-card-slamdunk {
+	background:
+		radial-gradient(circle at 100% 0%, rgba(85, 169, 255, 0.18), transparent 42%),
+		linear-gradient(150deg, #ffffff, #f4f8fd) !important;
+}
+html body .tm-pack-card:hover {
+	border-color: rgba(180, 130, 20, 0.45) !important;
+}
+html body .tm-pack-card-arrow,
+html body .tm-pack-card > strong {
+	color: #8a5f00 !important;
+}
+html body .tm-pack-card-desc {
+	color: #5b6475 !important;
+}
+html body .tm-pack-card-counts {
+	color: #7a8494 !important;
+}
+html body .tm-pack-card-status {
+	background: #eef2f7 !important;
+	color: #5b6475 !important;
+}
+html body .tm-pack-card-status.ready {
+	background: rgba(31, 138, 91, 0.12) !important;
+	color: #1f8a5b !important;
+}
+html body .tm-pack-daily-note {
+	border-color: rgba(180, 130, 20, 0.22) !important;
+	background: rgba(255, 201, 74, 0.12) !important;
+	color: #5b6475 !important;
+}
+html body .tm-pack-loading {
+	color: #5b6475 !important;
+}
+html body .tm-era-gate {
+	border-color: rgba(192, 57, 43, 0.32) !important;
+	background: rgba(192, 57, 43, 0.08) !important;
+	color: #b02a20 !important;
+}
+html body .tm-era-gate.ready {
+	border-color: rgba(31, 138, 91, 0.32) !important;
+	background: rgba(31, 138, 91, 0.1) !important;
+	color: #1f8a5b !important;
+}
+
+/* ---------- 5. 通用弹窗 ---------- */
+html body .tm-dlg-backdrop {
+	background: rgba(16, 23, 32, 0.38) !important;
+}
+html body .tm-dlg {
+	background: linear-gradient(180deg, #ffffff, #f6f8fc) !important;
+	border-color: rgba(180, 130, 20, 0.28) !important;
+	box-shadow: 0 24px 60px rgba(16, 23, 32, 0.22) !important;
+}
+html body .tm-dlg-title {
+	color: #8a5f00 !important;
+}
+html body .tm-dlg-body {
+	color: #3c4552 !important;
+}
+html body .tm-dlg-body b {
+	color: #101317 !important;
+}
+html body .tm-dlg-gold {
+	color: #8a5f00 !important;
+}
+html body .tm-dlg-how {
+	background: #f2f5fa !important;
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	color: #5b6475 !important;
+}
+html body .tm-dlg-btn {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: #ffffff !important;
+	color: #3c4552 !important;
+}
+html body .tm-dlg-btn:hover:not(:disabled) {
+	color: #101317 !important;
+	border-color: rgba(16, 23, 32, 0.28) !important;
+}
+
+/* ---------- 6. 比赛模拟弹窗 ---------- */
+html body .tm-match-backdrop {
+	background: rgba(16, 23, 32, 0.5) !important;
+}
+html body .tm-match-dialog {
+	border-color: rgba(180, 130, 20, 0.30) !important;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(255, 201, 74, 0.22), transparent 38%),
+		linear-gradient(160deg, #ffffff, #f5f8fc) !important;
+	color: #101317 !important;
+}
+html body .tm-match-court {
+	border-color: rgba(180, 130, 20, 0.28) !important;
+	background:
+		linear-gradient(rgba(154, 107, 0, 0.09) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(154, 107, 0, 0.09) 1px, transparent 1px),
+		#f8f5ec !important;
+	background-size: 24px 24px, 24px 24px, auto !important;
+}
+html body .tm-match-court-circle {
+	border-color: rgba(154, 107, 0, 0.35) !important;
+}
+html body .tm-match-description,
+html body .tm-match-status {
+	color: #5b6475 !important;
+}
+html body .tm-match-progress {
+	background: rgba(16, 23, 32, 0.10) !important;
+}
+html body .tm-match-steps > div {
+	color: #8a94a4 !important;
+}
+html body .tm-match-step-dot {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+}
+html body .tm-match-steps > div.active {
+	color: #8a5f00 !important;
+}
+html body .tm-match-steps > div.active .tm-match-step-dot {
+	border-color: rgba(180, 130, 20, 0.55) !important;
+	background: rgba(255, 203, 59, 0.20) !important;
+	box-shadow: none !important;
+}
+html body .tm-match-steps > div.done {
+	color: #1f8a5b !important;
+}
+html body .tm-match-steps > div.done .tm-match-step-dot {
+	border-color: rgba(31, 138, 91, 0.5) !important;
+	background: rgba(31, 138, 91, 0.12) !important;
+}
+html body .tm-match-skip {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: #ffffff !important;
+	color: #3c4552 !important;
+}
+html body .tm-match-kicker {
+	color: #8a5f00 !important;
+}
+html body .tm-match-note {
+	color: #8a94a4 !important;
+}
+
+/* ---------- 7. 战术入口 / 每日免费抽 / 抽卡结果 ---------- */
+html body .tm-tactics-entry {
+	background: rgba(255, 203, 59, 0.12) !important;
+	border-color: rgba(180, 130, 20, 0.28) !important;
+	color: #3c4552 !important;
+}
+html body .tm-free-draw {
+	background: linear-gradient(135deg, rgba(255, 203, 59, 0.22), rgba(255, 166, 35, 0.07)) !important;
+}
+html body .tm-free-draw:disabled {
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	background: #eef2f7 !important;
+}
+html body .tm-free-draw:disabled .tm-free-draw-icon {
+	background: rgba(16, 23, 32, 0.06) !important;
+	color: #8a94a4 !important;
+}
+html body .tm-free-draw-title {
+	color: #8a5f00 !important;
+}
+html body .tm-free-draw:disabled .tm-free-draw-title {
+	color: #7a8494 !important;
+}
+html body .tm-free-draw-sub {
+	color: #5b6475 !important;
+}
+html body .tm-free-draw-cta {
+	color: #8a5f00 !important;
+}
+html body .tm-free-draw:disabled .tm-free-draw-cta {
+	color: #8a94a4 !important;
+}
+html body .tm-free-draw-err {
+	color: #c0392b !important;
+}
+html body .tm-free-result {
+	background: rgba(255, 203, 59, 0.14) !important;
+	border-color: rgba(180, 130, 20, 0.30) !important;
+}
+html body .tm-free-result-ava {
+	background: #e9eef6 !important;
+}
+html body .tm-free-result-name {
+	color: #101317 !important;
+}
+html body .tm-free-result-star {
+	color: #8a5f00 !important;
+}
+html body .tm-free-result-msg {
+	color: #3c4552 !important;
+}
+
+/* ---------- 8. 球队战力 / 点数 / 合成 / 卡池 / 数据表 ---------- */
+html body .tm-team-profile {
+	border-color: rgba(180, 130, 20, 0.22) !important;
+	background: linear-gradient(135deg, rgba(255, 203, 59, 0.15), #ffffff) !important;
+	color: #101317 !important;
+}
+html body .tm-team-profile-power {
+	border-color: rgba(16, 23, 32, 0.10) !important;
+}
+html body .tm-team-profile-power span,
+html body .tm-team-profile-dim span {
+	color: #5b6475 !important;
+}
+html body .tm-team-profile-power strong {
+	color: #8a5f00 !important;
+}
+html body .tm-team-profile-dim b {
+	color: #101317 !important;
+}
+html body .tm-team-profile-dim i {
+	background: rgba(16, 23, 32, 0.10) !important;
+}
+html body .tm-merge-panel {
+	background: rgba(255, 203, 59, 0.12) !important;
+	border-color: rgba(180, 130, 20, 0.26) !important;
+}
+html body .tm-merge-title {
+	color: #8a5f00 !important;
+}
+html body .tm-merge-title .cnt {
+	color: #8a5f00 !important;
+	background: rgba(255, 203, 59, 0.22) !important;
+}
+html body .tm-merge-group {
+	background: #ffffff !important;
+	border-color: rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-merge-thumb {
+	background: #eef2f7 !important;
+}
+html body .tm-merge-plus {
+	color: #8a5f00 !important;
+}
+html body .tm-merge-name {
+	color: #101317 !important;
+}
+html body .tm-merge-desc {
+	color: #5b6475 !important;
+}
+html body .tm-point-panel,
+html body .tm-point-summary {
+	background: #ffffff !important;
+	border-color: rgba(16, 23, 32, 0.09) !important;
+}
+html body .tm-point-panel-title,
+html body .tm-point-summary-item b {
+	color: #101317 !important;
+}
+html body .tm-point-hint {
+	color: #7a8494 !important;
+}
+html body .tm-point-row {
+	background: #f6f8fb !important;
+	border-color: rgba(16, 23, 32, 0.07) !important;
+}
+html body .tm-point-label {
+	color: #3c4552 !important;
+}
+html body .tm-point-row.capped .tm-point-label {
+	color: #8a5f00 !important;
+}
+html body .tm-point-bar {
+	background: rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-point-value {
+	color: #101317 !important;
+}
+html body .tm-point-remaining.none {
+	color: #7a8494 !important;
+	background: #eef2f7 !important;
+	border-color: rgba(16, 23, 32, 0.10) !important;
+}
+html body .tm-point-summary-item {
+	color: #5b6475 !important;
+}
+html body .tm-card-star.zero {
+	background: #eef2f7 !important;
+	border-color: rgba(16, 23, 32, 0.16) !important;
+	color: #5b6475 !important;
+}
+html body .tm-pool-hint {
+	background: #f2f5fa !important;
+	border-color: rgba(16, 23, 32, 0.09) !important;
+	color: #5b6475 !important;
+}
+html body .tm-pool-swap-group-title {
+	color: #7a8494 !important;
+}
+html body .tm-pool-swap-row {
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	background: #ffffff !important;
+}
+html body .tm-pool-swap-avatar {
+	background: #eef2f7 !important;
+}
+html body .tm-pool-swap-pos {
+	background: rgba(255, 203, 59, 0.18) !important;
+	color: #8a5f00 !important;
+}
+html body .tm-pool-swap-name {
+	color: #101317 !important;
+}
+html body .tm-pool-swap-ovr {
+	color: #8a5f00 !important;
+}
+html body .tm-pool-swap-btn {
+	color: #8a5f00 !important;
+}
+html body .tm-pool-swap-empty {
+	color: #8a5f00 !important;
+}
+
+/* 比赛数据 / 技术统计页 */
+html body .tm-box-back {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: rgba(255, 255, 255, 0.86) !important;
+	color: #3c4552 !important;
+}
+html body .tm-box-team-city {
+	color: #7a8494 !important;
+}
+html body .tm-box-team-nick {
+	color: #101317 !important;
+}
+html body .tm-box-logo-fb {
+	background: #eef2f7 !important;
+	color: #5b6475 !important;
+}
+html body .tm-box-score-num.mine {
+	color: #101317 !important;
+}
+html body .tm-box-score-num.opp {
+	color: #7a8494 !important;
+}
+html body .tm-box-score .dash {
+	color: #b7c0cc !important;
+}
+html body .tm-box-card-head {
+	border-bottom-color: rgba(16, 23, 32, 0.08) !important;
+	background: #f6f8fb !important;
+}
+html body .tm-box-season,
+html body .tm-box-head-hint {
+	color: #7a8494 !important;
+}
+html body .tm-box-verdict-text,
+html body .tm-box-verdict-text.l {
+	color: #7a8494 !important;
+}
+html body .tm-box-verdict-text.w {
+	color: #1f8a5b !important;
+}
+html body .tm-box-quarters thead th {
+	color: #7a8494 !important;
+	border-bottom-color: rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-box-quarters tbody th {
+	color: #3c4552 !important;
+}
+html body .tm-box-quarters tbody td {
+	color: #3c4552 !important;
+	border-top-color: rgba(16, 23, 32, 0.06) !important;
+}
+html body .tm-box-quarters .tm-box-q-total {
+	color: #101317 !important;
+	border-left-color: rgba(16, 23, 32, 0.12) !important;
+}
+html body .tm-box-quarters tbody tr.mine th,
+html body .tm-box-quarters tbody tr.mine td,
+html body .tm-box-quarters tbody tr.mine .tm-box-q-total {
+	color: #8a5f00 !important;
+}
+html body .tm-box-cmp-val {
+	color: #5b6475 !important;
+}
+html body .tm-box-cmp-val em {
+	color: #7a8494 !important;
+}
+html body .tm-box-cmp-label {
+	color: #7a8494 !important;
+}
+html body .tm-box-cmp-track {
+	background: rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-box-cmp-track i {
+	background: rgba(16, 23, 32, 0.22) !important;
+}
+html body .tm-box-tablewrap {
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	background: #ffffff !important;
+}
+html body .tm-box-table thead th {
+	background: #f6f8fb !important;
+}
+html body .tm-box-table th {
+	color: #7a8494 !important;
+	border-bottom-color: rgba(16, 23, 32, 0.08) !important;
+}
+html body .tm-box-table td {
+	color: #3c4552 !important;
+	border-top-color: rgba(16, 23, 32, 0.06) !important;
+}
+html body .tm-box-table td.pn a {
+	color: #101317 !important;
+}
+html body .tm-box-table td.pn em {
+	color: #7a8494 !important;
+}
+html body .tm-box-table tr.dnp td {
+	color: #8a94a4 !important;
+}
+html body .tm-box-table td.eff {
+	color: #1f8a5b !important;
+}
+html body .tm-box-table td.eff.neg {
+	color: #c0392b !important;
+}
+html body .tm-box-table tfoot th {
+	color: #101317 !important;
+	border-top-color: rgba(16, 23, 32, 0.14) !important;
+	background: #f6f8fb !important;
+}
+html body .tm-box-table tfoot th.eff {
+	color: #1f8a5b !important;
+}
+
+/* ---------- 8.5 战术布置页（tacticsSetup.css 深色体系） ---------- */
+html body .qp-tactics-setup,
+html body .ts-page {
+	color: #101317 !important;
+}
+html body .ts-back {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: rgba(255, 255, 255, 0.86) !important;
+	color: #3c4552 !important;
+}
+html body .ts-back:hover {
+	background: #ffffff !important;
+	color: #101317 !important;
+}
+html body .ts-scope-btn {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	background: #ffffff !important;
+	color: #5b6475 !important;
+}
+html body .ts-scope-btn:hover {
+	border-color: rgba(16, 23, 32, 0.26) !important;
+	color: #101317 !important;
+}
+html body .ts-scope-btn.all {
+	border-color: rgba(180, 130, 20, 0.5) !important;
+	background: rgba(255, 203, 59, 0.16) !important;
+	color: #8a5f00 !important;
+}
+html body .ts-card {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border-color: rgba(16, 23, 32, 0.08) !important;
+	box-shadow: 0 10px 24px rgba(16, 23, 32, 0.06) !important;
+}
+html body .ts-card-sub {
+	color: #5b6475 !important;
+}
+html body .ts-fit {
+	background: #f6f8fb !important;
+	border-color: rgba(16, 23, 32, 0.07) !important;
+}
+html body .ts-fit-bad {
+	border-color: rgba(192, 57, 43, 0.28) !important;
+	background: rgba(192, 57, 43, 0.06) !important;
+}
+html body .ts-fit-bad-text {
+	color: #b02a20 !important;
+}
+html body .ts-add-opp {
+	border-color: rgba(180, 130, 20, 0.42) !important;
+	background: rgba(255, 203, 59, 0.16) !important;
+	color: #8a5f00 !important;
+}
+html body .ts-add-opp:hover {
+	background: rgba(255, 203, 59, 0.28) !important;
+}
+html body .ts-empty {
+	color: #7a8494 !important;
+}
+html body .ts-opp-item {
+	background: #f6f8fb !important;
+	border-color: rgba(16, 23, 32, 0.07) !important;
+}
+html body .ts-opp-name {
+	color: #101317 !important;
+}
+html body .ts-opp-sys {
+	color: #5b6475 !important;
+}
+html body .ts-opp-btn {
+	border-color: rgba(16, 23, 32, 0.14) !important;
+	color: #3c4552 !important;
+}
+html body .ts-opp-btn:hover {
+	border-color: rgba(180, 130, 20, 0.5) !important;
+	color: #8a5f00 !important;
+}
+html body .ts-opp-btn.danger:hover {
+	border-color: rgba(192, 57, 43, 0.5) !important;
+	color: #b02a20 !important;
+}
+html body .ts-inherit-note {
+	color: #5b6475 !important;
+	background: rgba(47, 127, 208, 0.08) !important;
+	border-color: rgba(47, 127, 208, 0.22) !important;
+}
+html body .ts-opp-profile-item {
+	background: #f6f8fb !important;
+	border-color: rgba(16, 23, 32, 0.07) !important;
+}
+html body .ts-opp-profile-label {
+	color: #5b6475 !important;
+}
+html body .ts-opp-profile-item b {
+	color: #101317 !important;
+}
+html body .ts-sticky {
+	background: rgba(255, 255, 255, 0.94) !important;
+	border-top-color: rgba(16, 23, 32, 0.08) !important;
+	box-shadow: 0 -6px 24px rgba(16, 23, 32, 0.08) !important;
+}
+html body .ts-remove {
+	border-color: rgba(192, 57, 43, 0.4) !important;
+	color: #b02a20 !important;
+}
+html body .ts-remove:hover {
+	background: rgba(192, 57, 43, 0.08) !important;
+}
+html body .ts-modal-overlay {
+	background: rgba(16, 23, 32, 0.42) !important;
+}
+html body .ts-modal {
+	background: #ffffff !important;
+	border-color: rgba(16, 23, 32, 0.10) !important;
+	box-shadow: 0 24px 60px rgba(16, 23, 32, 0.24) !important;
+	color: #101317 !important;
+}
+html body .ts-modal-body {
+	color: #3c4552 !important;
+}
+html body .ts-modal-cancel {
+	border-color: rgba(16, 23, 32, 0.16) !important;
+	color: #3c4552 !important;
+}
+html body .ts-modal-cancel:hover {
+	border-color: rgba(16, 23, 32, 0.3) !important;
+}
+
+/* ---------- 8.6 球员能力浮层（JS 内联深色渐变） ---------- */
+html body .qp-ability-popup {
+	background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%) !important;
+	border-color: rgba(16, 23, 32, 0.12) !important;
+	box-shadow: 0 12px 40px rgba(16, 23, 32, 0.20) !important;
+	color: #101317 !important;
+}
+html body .qp-ability-popup .btn-close-white {
+	filter: none !important;
+	opacity: 0.55 !important;
+}
+/* 能力条底槽：内联 rgba(255,255,255,.1) 在白底上几乎不可见 */
+html body .qp-ability-popup [style*="rgba(255, 255, 255, 0.1)"] {
+	background: rgba(16, 23, 32, 0.10) !important;
+}
+/* 综合能力大数字：内联 #ffd166，浅底需要压深 */
+html body .qp-ability-popup [style*="rgb(255, 209, 102)"] {
+	color: #8a5f00 !important;
+}
+
+/* 底部导航沿用 ui-theme-generated.css 的浅色底 + 主题橙色选中态，
+   本文件不覆盖 .qp-mobile-tabbar，避免影响王朝/快速比赛模式。 */

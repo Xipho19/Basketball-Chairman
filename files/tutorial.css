@@ -1,0 +1,142 @@
+/* ============================================================
+ * 新手教程覆盖层（v2：点击高亮推进）
+ * ------------------------------------------------------------
+ * 结构：
+ *   .qpt-root        全屏容器，pointer-events:none
+ *   .qpt-spot        高亮框（发光 + 压暗其余区域），不接事件
+ *   .qpt-blk  x4     四块透明遮挡，只留高亮区域可点
+ *   .qpt-card        说明卡片（不挡高亮）
+ * ============================================================ */
+
+.qpt-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* ---------- 高亮框 ---------- */
+.qpt-spot {
+  position: fixed;
+  border-radius: 14px;
+  border: 2px solid #f5a623;
+  box-shadow: 0 0 0 9999px rgba(9, 13, 20, 0.56);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: left .18s cubic-bezier(.4,.1,.2,1), top .18s cubic-bezier(.4,.1,.2,1),
+              width .18s cubic-bezier(.4,.1,.2,1), height .18s cubic-bezier(.4,.1,.2,1);
+}
+.qpt-spot.on { opacity: 1; }
+
+.qpt-spot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  border: 2px solid rgba(245, 166, 35, 0.5);
+  animation: qpt-pulse 1.8s ease-out infinite;
+}
+@keyframes qpt-pulse {
+  0%   { transform: scale(1);    opacity: .8; }
+  70%  { transform: scale(1.05); opacity: 0;  }
+  100% { transform: scale(1.05); opacity: 0;  }
+}
+
+/* “点这里”标签 */
+.qpt-tag {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f5a623, #ff7a1a);
+  color: #241505;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(245, 166, 35, 0.4);
+}
+
+/* ---------- 透明遮挡（只留高亮可点） ---------- */
+.qpt-blk {
+  position: fixed;
+  z-index: 2;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* ---------- 说明卡片 ---------- */
+.qpt-card {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(8px);
+  width: min(370px, calc(100vw - 24px));
+  background: #ffffff;
+  color: #101317;
+  border-radius: 18px;
+  padding: 14px 15px 12px;
+  box-shadow: 0 18px 44px rgba(12, 20, 32, 0.34);
+  pointer-events: auto;
+  z-index: 3;
+  opacity: 0;
+  transition: bottom .2s, top .2s, transform .2s, opacity .2s;
+}
+.qpt-card.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 目标在屏幕下半部分时，卡片移到顶部，避免挡住要点的按钮 */
+.qpt-card.qpt-top { top: 14px; bottom: auto; }
+.qpt-card.qpt-nudge { border-top: 3px solid #f5a623; }
+.qpt-card.qpt-nudge .qpt-title { color: #a8700c; }
+
+.qpt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.qpt-no {
+  font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  color: #a8700c; background: rgba(245, 166, 35, 0.16);
+  padding: 2px 8px; border-radius: 20px; flex-shrink: 0;
+}
+.qpt-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.25; }
+.qpt-body { margin: 0; font-size: 12.5px; line-height: 1.62; color: #4b535e; }
+.qpt-tip {
+  margin-top: 8px; font-size: 11.5px; line-height: 1.55;
+  background: rgba(16, 19, 23, 0.045); border-radius: 10px;
+  padding: 7px 10px; color: #4b535e;
+}
+.qpt-tip b { color: #a8700c; }
+
+.qpt-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.qpt-dots { display: flex; gap: 4px; align-items: center; }
+.qpt-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(16, 19, 23, 0.16); }
+.qpt-dots i.on { width: 14px; border-radius: 3px; background: #f5a623; }
+
+.qpt-skip {
+  margin-left: auto; background: transparent; border: 0; padding: 4px 2px;
+  font-family: inherit; font-size: 11px; font-weight: 600;
+  color: #7a828e; text-decoration: underline; cursor: pointer;
+}
+.qpt-done {
+  margin-left: auto; border: 0; font-family: inherit;
+  font-size: 13px; font-weight: 800; padding: 10px 16px; border-radius: 11px;
+  background: linear-gradient(135deg, #f5a623, #ff7a1a);
+  color: #241505; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .qpt-card { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .qpt-card.qpt-top { top: calc(14px + env(safe-area-inset-top)); }
+}
+
+/* 教程卡片不遮挡底部导航：整体上移到底栏之上；
+   卡片本体点击穿透（只保留按钮/链接可点），避免挡住 tabbar。 */
+.qpt-card {
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.qpt-card.qpt-top { bottom: auto; }
+.qpt-card button,
+.qpt-card a,
+.qpt-card [role="button"] { pointer-events: auto; }
+.qpt-blk { pointer-events: none; }

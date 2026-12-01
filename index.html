@@ -1,0 +1,26 @@
+<!doctype html><html lang="en" class="h-100"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><script src="files/dom-tolerance.js?v=20261130a"></script><script src="files/sw-guard.js?v=20261130a"></script><script src="files/css-stability.js?v=20261130b"></script><script src="files/local-image-path.js?v=20261130c"></script><script src="files/tabbar-fix.js?v=20261130f"></script><title>篮坛经理人</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FF7F2A"><meta name="format-detection" content="telephone=no"><meta name="color-scheme" content="light dark"><link rel="icon" href="ico/icon192.png"><link rel="apple-touch-icon" href="ico/apple-touch-icon.png"><meta name="description" content="A single-player basketball simulation game. Make trades, set rosters, draft players, and try to build the next dynasty."><script src="gen-init.js?v=20261126a" defer></script><link rel="stylesheet" href="files/loading-screen.css?v=20261106b"><link rel="stylesheet" href="files/safe-area.css?v=20261130b"><script src="files/safe-area.js?v=20261130a" defer></script><link rel="stylesheet" href="files/selection-styles.css?v=20261130a">
+<link rel="stylesheet" href="files/mode-select-lock.css?v=20261126a">
+<script src="files/mode-select-lock.js?v=20261126a"></script>
+<!-- [测试版] 已移除虎扑外壳：WebGuard 与 ColorboxAI SDK 都不再加载。
+     游戏 runtime 内置 createLocalAuthFallbackApi / createColorboxStorageApi 等本地实现，
+     检测不到 SDK 时会自动接管（下方 runtime 里的 `|| createXxxFallback()`）。 -->
+<script src="files/colorbox-user-shim.js?v=20261019"></script>
+<!-- 明亮球馆主题：覆盖 --qp-* 设计令牌 + 换球场背景 + 去发光。移除即回退原深色皮肤。 -->
+<!-- 队徽映射表必须在这里同步执行：gen-init.js 的 img.src 拦截层靠它把队徽换成 data URI。
+     它必须早于任何游戏代码，否则首批队徽会退化成网络请求。 -->
+<script src="files/inline-team-logos.js?v=20261019"></script><script src="files/ui-theme-loader.js?v=20261130a"></script>
+<!-- 新手教程：首次进入时自动播放，只做高亮与说明，不拦截操作 -->
+<link rel="stylesheet" href="files/tutorial.css?v=20261127a">
+<link rel="stylesheet" href="files/legends-perf.css?v=20261201a"><script src="files/tutorial.js?v=20261201c"></script><script src="files/legends-perf.js?v=20261201a" defer></script>
+<!-- [测试版] Lamps 平台能力：榜单 / 进度 / 激励视频。顺序固定 bridge → platform。 -->
+<script src="files/lamps/game-leaderboard-bridge.js?v=20261019"></script>
+<script src="files/lamps/game-leaderboard-platform.js?v=20261019"></script>
+<script src="files/lamps/game-progress-bridge.js?v=20261019"></script>
+<script src="files/lamps/game-progress-platform.js?v=20261019"></script>
+<script src="files/lamps/game-rewarded-video-bridge.js?v=20261019"></script>
+<script src="files/lamps/game-rewarded-video-platform.js?v=20261019"></script>
+<script src="files/colorbox-runtime.js?v=20261026a"></script><script src="files/colorbox-bbs-config.js?v=20261026a"></script><script src="files/host-shims/colorbox-online-bridge.js?v=20261201a"></script><script src="files/host-shims/lamps-leaderboard-adapter.js?v=20261126a"></script>
+<script src="files/loading-screen.js?v=20261126a" defer></script><script src="files/settings-cleanup.js?v=20261130a" defer></script><script src="files/scroll-guard.js?v=20261130a" defer></script></head><body class="h-100 qp-custom-loading" style="padding-top:52px"><div id="content" class="h-100 d-flex flex-column"><div id="loading-page"></div></div><!-- 资源映射表先于 gen-loader 执行（同为 defer，按文档顺序执行）：gen-loader 会立刻拉起
+     游戏主包，若映射表还没填好，首批 /img/logos-* 请求就会 404（磁盘上没有这些文件）。
+     把这四个脚本排在 gen-loader 之前，从根上消除这个竞态。 -->
+<script src="files/inline-assets-ui.js?v=20261019" defer></script><script src="files/inline-assets-media.js?v=20261019" defer></script><script src="files/inline-assets-logos.js?v=20261019" defer></script><script src="files/inline-assets-flags.js?v=20261019" defer></script><link rel="stylesheet" href="files/update-modal.css?v=20261110b"><script src="files/update-modal.js?v=20261126b" defer></script><script src="files/lamps/cloud-save.js?v=20261130a"></script><script src="files/entry-router.js?v=20261130a"></script></body></html>

@@ -1,0 +1,522 @@
+/* 战术布置页（球队 tab）：页面骨架与新增组件。
+   体系选择器 / 雷达 / 详情卡 / 核心球员样式复用 tactics.css 的 tac-* 视觉，
+   这里只补 ts-* 页面结构与弹层。 */
+
+/* 容器与财务/阵容页对齐：页头留白全部交给 qp-tb-hero，这里只保留左右边距 */
+.ts-page {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 12px 132px;
+	color: #e8ecf5;
+}
+
+/* 页头：沿用 qp-tb-hero（财务中心页）的 ovl + 大标题风格，右侧保留本方/对手球队标识 */
+.ts-hero-row {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.ts-hero-main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0;
+	/* 针对性页顶部有返回按钮，页头留白挪到这里，和主页面视觉对齐 */
+	padding-top: clamp(18px, 3.5vh, 34px);
+}
+
+.ts-hero-main .ts-hero.qp-tb-hero {
+	padding: 0;
+}
+
+.ts-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 8px;
+	padding: 5px 10px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.05);
+	color: #c8d2e6;
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+.ts-back:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+.ts-head-team {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 0.9rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* 作用范围开关：默认灰底"仅应用于执教比赛"，切到模拟才高亮 */
+.ts-scope-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex: none;
+	padding: 5px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(255, 255, 255, 0.05);
+	color: #9aa4bb;
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		background 0.15s,
+		color 0.15s;
+}
+
+.ts-scope-btn:hover {
+	border-color: rgba(255, 255, 255, 0.28);
+	color: #e8ecf5;
+}
+
+.ts-scope-btn:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.ts-scope-btn.all {
+	border-color: rgba(245, 166, 35, 0.55);
+	background: rgba(245, 166, 35, 0.12);
+	color: #f5a623;
+}
+
+.ts-scope-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.7;
+}
+
+.ts-card {
+	background: rgba(18, 23, 34, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+	padding: 16px;
+	margin-bottom: 16px;
+	backdrop-filter: blur(8px);
+}
+
+.ts-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.ts-card-head h2 {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.ts-card-sub {
+	font-size: 0.76rem;
+	color: #9aa4bb;
+}
+
+.ts-picker-row,
+.ts-detail-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.ts-detail-row {
+	margin-top: 14px;
+}
+
+.ts-detail-col {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+/* ---------- 体系门槛告警 ---------- */
+/* 契合度分数/档位/说明弹层已撤掉，这里只剩"这套打法现在打不了"的兜底提示 */
+.ts-fit {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 12px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ts-fit-bad {
+	border-color: rgba(239, 112, 112, 0.3);
+	background: rgba(239, 112, 112, 0.07);
+}
+
+.ts-fit-bad-text {
+	font-size: 0.78rem;
+	color: #ef7070;
+	line-height: 1.5;
+}
+
+/* ---------- 针对性战术列表 ---------- */
+.ts-add-opp {
+	flex: none;
+	background: rgba(245, 166, 35, 0.12);
+	border: 1px solid rgba(245, 166, 35, 0.4);
+	color: #f5a623;
+	font-size: 0.78rem;
+	font-weight: 700;
+	padding: 7px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.ts-add-opp:hover {
+	background: rgba(245, 166, 35, 0.2);
+}
+
+.ts-empty {
+	margin: 4px 0;
+	font-size: 0.8rem;
+	color: #9aa4bb;
+}
+
+.ts-opp-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.ts-opp-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ts-opp-main {
+	flex: 1;
+	min-width: 0;
+}
+
+.ts-opp-name {
+	font-size: 0.86rem;
+	font-weight: 700;
+	color: #e8ecf5;
+}
+
+.ts-opp-sys {
+	font-size: 0.74rem;
+	color: #9aa4bb;
+	margin-top: 2px;
+}
+
+.ts-opp-btn {
+	flex: none;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	color: #cfd6e4;
+	font-size: 0.76rem;
+	padding: 6px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.ts-opp-btn:hover {
+	border-color: rgba(245, 166, 35, 0.5);
+	color: #f5a623;
+}
+
+.ts-opp-btn.danger:hover {
+	border-color: rgba(239, 112, 112, 0.6);
+	color: #ef7070;
+}
+
+.ts-inherit-note {
+	margin-bottom: 12px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-size: 0.76rem;
+	line-height: 1.55;
+	color: #9aa4bb;
+	background: rgba(111, 177, 240, 0.08);
+	border: 1px solid rgba(111, 177, 240, 0.22);
+}
+
+/* ---------- 对手画像 ---------- */
+.ts-opp-profile {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.ts-opp-profile-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 10px 6px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ts-opp-profile-label {
+	font-size: 0.7rem;
+	color: #9aa4bb;
+	white-space: nowrap;
+}
+
+.ts-opp-profile-item b {
+	font-size: 1.02rem;
+	color: #e8ecf5;
+}
+
+/* ---------- 吸底操作 ---------- */
+.ts-sticky {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 12px 18px;
+	padding-bottom: max(12px, env(safe-area-inset-bottom));
+	background: rgba(13, 18, 30, 0.92);
+	backdrop-filter: blur(14px);
+	border-top: 1px solid rgba(255, 255, 255, 0.09);
+	box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ts-save,
+.ts-remove {
+	flex: none;
+	border: 0;
+	border-radius: 10px;
+	font-weight: 800;
+	font-size: 0.94rem;
+	padding: 12px 26px;
+	cursor: pointer;
+	transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.ts-save {
+	background: linear-gradient(135deg, #f5a623, #e08e12);
+	color: #1a1205;
+	box-shadow: 0 4px 14px rgba(245, 166, 35, 0.25);
+	min-width: 220px;
+}
+
+.ts-save:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 20px rgba(245, 166, 35, 0.32);
+}
+
+.ts-save:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.ts-remove {
+	background: transparent;
+	border: 1px solid rgba(239, 112, 112, 0.45);
+	color: #ef7070;
+}
+
+.ts-remove:hover {
+	background: rgba(239, 112, 112, 0.1);
+}
+
+/* ---------- 弹层 ---------- */
+.ts-modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgba(4, 7, 14, 0.68);
+	backdrop-filter: blur(2px);
+}
+
+.ts-modal {
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 100001;
+	width: min(440px, calc(100vw - 32px));
+	max-height: calc(100vh - 96px);
+	overflow-y: auto;
+	background: #121722;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 14px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+	padding: 18px;
+	color: #e8ecf5;
+}
+
+.ts-modal-head {
+	font-size: 1.02rem;
+	font-weight: 800;
+	margin-bottom: 10px;
+}
+
+.ts-modal-body {
+	font-size: 0.82rem;
+	line-height: 1.65;
+	color: #b7c0d2;
+}
+
+.ts-modal-body p {
+	margin: 0 0 10px;
+}
+
+.ts-modal-body p:last-child {
+	margin-bottom: 0;
+}
+
+.ts-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.ts-modal-cancel,
+.ts-modal-danger {
+	border-radius: 9px;
+	font-size: 0.82rem;
+	font-weight: 700;
+	padding: 9px 18px;
+	cursor: pointer;
+}
+
+.ts-modal-cancel {
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	color: #cfd6e4;
+}
+
+.ts-modal-cancel:hover {
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ts-modal-danger {
+	background: #c0392b;
+	border: 1px solid #c0392b;
+	color: #fff;
+}
+
+.ts-modal-danger:hover {
+	background: #d44334;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 900px) {
+	.ts-picker-row,
+	.ts-detail-row {
+		grid-template-columns: 1fr;
+	}
+
+	/* 移动端交错重排：进攻按钮 → 进攻详情+核心 → 防守按钮 → 防守详情+核心。
+	   两行容器拆成 contents，让按钮与"详情+核心"两列按 order 纵向排开，
+	   选完一侧战术立刻能在下面挑该侧核心球员，不用往回滑。 */
+	.ts-default-card {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.ts-default-card > .ts-picker-row,
+	.ts-default-card > .ts-detail-row {
+		display: contents;
+	}
+
+	.ts-default-card .tac-btn-offense {
+		order: 1;
+	}
+
+	.ts-default-card .ts-detail-col:nth-child(1) {
+		order: 2;
+		margin-top: 14px;
+	}
+
+	.ts-default-card .tac-btn-defense {
+		order: 3;
+		margin-top: 14px;
+	}
+
+	.ts-default-card .ts-detail-col:nth-child(2) {
+		order: 4;
+		margin-top: 14px;
+	}
+
+	.ts-opp-profile {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.ts-page {
+		padding: 0 10px 124px;
+	}
+
+	.ts-hero-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.ts-card {
+		padding: 12px;
+	}
+
+	.ts-card-head {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.ts-opp-item {
+		flex-wrap: wrap;
+	}
+
+	.ts-opp-btn {
+		padding: 6px 10px;
+	}
+
+	.ts-sticky {
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+
+	.ts-save,
+	.ts-remove {
+		flex: 1;
+		min-width: 0;
+		padding: 12px 14px;
+		font-size: 0.86rem;
+	}
+}

@@ -1,0 +1,8 @@
+# 密钥与平台会话（绝不入库）
+.lamps/
+.claude/
+# 本地调试工具
+lamps-devtool.html
+# 系统文件
+.DS_Store
+Thumbs.db

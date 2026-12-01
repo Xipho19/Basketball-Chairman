@@ -1,0 +1,3 @@
+/* 文本选择限制（原 index.html 内联样式外置） */
+body { user-select: none; -webkit-user-select: none; }
+    input, textarea { user-select: text; -webkit-user-select: text; }

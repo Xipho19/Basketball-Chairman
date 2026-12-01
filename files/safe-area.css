@@ -1,0 +1,36 @@
+/* 顶部安全区：适配手机状态栏 / 刘海
+   - 取 env(safe-area-inset-top) 与 44px 的较大值：Lamps 等内嵌 WebView 里
+     env() 常常为 0，必须保留固定保底，否则顶栏仍会被状态栏/刘海挡住所；
+   - supports 判断只是兜底写法，max() 在旧内核不生效时退回 44px。 */
+:root {
+  --qp-safe-top: 44px;
+}
+@supports (padding-top: max(0px, 0px)) {
+  :root {
+    --qp-safe-top: max(env(safe-area-inset-top, 0px), 44px);
+  }
+}
+html.qp-safe-fallback {
+  --qp-safe-top: 44px;
+}
+
+/* 顶栏：sticky 固定在顶部时，自身内边距把内容压到状态栏下方，
+   背景同时铺满状态栏区域，滚动时不会露出页面内容。 */
+.qp-topbar {
+  padding-top: var(--qp-safe-top);
+}
+
+/* 球员详情页左上角悬浮返回按钮 */
+html .qp-back-fab {
+  top: calc(76px + var(--qp-safe-top));
+}
+
+/* 模式选择首页：顶部留白改用同一变量（覆盖 mode-select-lock.css 的简写 padding） */
+html.qp-mode-select-lock .tm-mode-select {
+  padding-top: calc(var(--qp-safe-top) + 10px) !important;
+}
+
+/* 新手教程顶部卡片 */
+.qpt-card.qpt-top {
+  top: calc(14px + var(--qp-safe-top)) !important;
+}

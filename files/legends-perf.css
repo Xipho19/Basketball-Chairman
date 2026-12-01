@@ -1,0 +1,16 @@
+/* 传奇球员页（龙之崛起 / 灌篮高手）长列表滚动优化：
+   - 每张年代卡隔离布局/绘制，滚动时减少整页重排；
+   - 去掉卡片上的 backdrop-filter（移动端滚动时 GPU 开销大，易卡顿）；
+   - 底部留出足够空白，最后一行按钮不会被 tabbar / 安全区遮住。 */
+.qp-legends {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+}
+.qp-legends .qp-era-card {
+  contain: layout paint style;
+}
+.qp-legends .qp-leg-hero,
+.qp-legends .qp-era-card,
+.qp-legends .qp-era-btn {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

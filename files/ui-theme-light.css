@@ -1,0 +1,1452 @@
+/* ============================================================
+ * 篮坛经理人 · 明亮球馆主题（覆盖层）
+ * ------------------------------------------------------------
+ * 只做“换肤”：覆盖设计令牌 + 背景 + 去掉发光，不改任何游戏逻辑。
+ * 加载顺序在 quickplay.css 之后（由 ui-theme-loader.js 保证），
+ * 故本文件统一使用 !important 覆盖。
+ *
+ * 移除方式：删掉 __ai_app.html 里对 ui-theme-loader.js 的引用即可。
+ * ============================================================ */
+
+/* ---------- 1) 设计令牌 ---------- */
+:root {
+  --qp-bg: #eef1f5 !important;
+  --qp-bg-2: #f7f5f1 !important;
+
+  /* 卡片 / 面板：白色磨砂玻璃（提高不透明度，浅底上更实） */
+  --qp-surface: rgba(255, 255, 255, 0.88) !important;
+  --qp-surface-2: rgba(255, 255, 255, 0.94) !important;
+  --qp-surface-strong: rgba(255, 255, 255, 0.97) !important;
+
+  /* 描边：白色 */
+  --qp-border: rgba(255, 255, 255, 0.85) !important;
+  --qp-border-strong: rgba(255, 255, 255, 0.98) !important;
+
+  /* 文字：全部深色，保证可读 */
+  --qp-text: #101317 !important;
+  --qp-text-dim: #333a44 !important;
+  --qp-text-mute: #4b535e !important;
+
+  /* 形状与阴影 */
+  --qp-radius: 16px !important;
+  --qp-radius-lg: 20px !important;
+  --qp-radius-sm: 10px !important;
+  --qp-shadow: 0 10px 28px rgba(28, 45, 66, 0.10) !important;
+  --qp-shadow-glow: none !important;
+
+  /* 强调色保持不变 */
+  --qp-accent: #f5a623 !important;
+  --qp-accent-2: #ff7a1a !important;
+  --qp-accent-3: #ffd23f !important;
+
+  /* 语义色：提高在浅底上的对比 */
+  --qp-win: #147a4a !important;
+  --qp-loss: #b3261e !important;
+  --qp-info: #1f6bb8 !important;
+}
+
+/* ---------- 2) 球场背景 ---------- */
+.qp-bg {
+  background: #eef1f5 url('textures/court_light.jpg') center/cover no-repeat !important;
+}
+.qp-bg img { display: none !important; }
+/* 原覆盖层是为暗色背景加深用的，改成浅色柔光 */
+.qp-bg::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 26%,
+    rgba(255, 255, 255, 0.16) 68%,
+    rgba(255, 255, 255, 0.52) 100%
+  ) !important;
+}
+
+/* ---------- 3) 去掉橙色发光 ---------- */
+.qp-btn-amber,
+.qp-btn-amber:hover,
+.qp-hiring-btn-primary,
+.qp-hiring-btn-primary:hover,
+.qp-mk-btn-primary,
+.qp-mk-btn-primary:hover,
+.qp-mk-btn-submit:hover,
+.qp-mk-card.qp-mk-mine,
+.qp-mk-modal-option.selected,
+.qp-mk-option-btn.selected,
+.qp-to-btn-nego,
+.qp-tr-refresh:hover:not(:disabled),
+.qp-game-card-user,
+.qp-ld-fill,
+.qp-bg-seg i.on,
+.qp-ds-node-active,
+.qp-ft-team-item.on,
+.qp-schedule-root .qp-filter-btn-active,
+.qp-schedule-tab-active,
+.qp-ss-dg-tierbar-fill,
+.qp-sys-tier.cur,
+.qp-title-badge.lv6,
+.qp-title-badge.lv7,
+.qp-ach-item-img,
+.qp-ach-item.unlocked,
+.qp-ach-item.unlocked:hover,
+.qp-ach-item.unlocked .qp-ach-item-img,
+.cg-opt.sel::before,
+.cg-choice-card-selected::before,
+.cg-rv-suggest-list li::before {
+  box-shadow: none !important;
+}
+/* 呼吸发光动画 */
+.qp-btn-amber { animation: none !important; }
+
+/* ---------- 4) 卡片：加强磨砂质感 ---------- */
+.qp-card {
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+}
+
+/* ---------- 5) 局部硬编码深色：改为浅色磨砂 ---------- */
+/* body 上的 dark 标记 */
+.qp-body-dark,
+body.qp-body-dark {
+  background: #eef1f5 !important;
+}
+/* 顶栏 */
+.qp-topbar {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
+}
+/* 卡片内部的深色球馆图（hero 背景层）→ 隐藏，露出白色玻璃卡 */
+.qp-hero-bg {
+  display: none !important;
+}
+/* 卡片内部的深色遮罩层 */
+.qp-hero::before,
+.qp-hero::after {
+  background: none !important;
+}
+/* 幽灵水印文字在浅底上要变淡 */
+.qp-pk-ghost {
+  color: rgba(38, 45, 56, 0.06) !important;
+}
+
+/* 吸顶“下一场”条：深色渐变 → 白色玻璃 */
+.qp-hero-sticky {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.88)) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 -8px 24px rgba(28, 45, 66, 0.10) !important;
+}
+
+/* 董事会消息头像占位：深蓝渐变 → 浅色 */
+.qp-inbox-avatar-board {
+  background-image: linear-gradient(135deg, #e8eef6, #d7e3f0) !important;
+  color: #5b6472 !important;
+}
+
+/* ---------- 6) 批量覆盖：所有硬编码深色 ---------- */
+
+/* 6a) 遮罩层：深黑 → 浅色柔光 */
+.qp-ad-overlay-mask,
+.qp-hiring-backdrop,
+.qp-savemgr-overlay,
+.qp-modal-overlay,
+.qp-mk-modal-overlay,
+.qp-tb-modal-mask,
+.qp-settings-overlay,
+.qp-roster-swap-popup-overlay,
+.qp-roster-untradable-overlay,
+.qp-compare-popup-overlay,
+.qp-mod-mask,
+.qp-lb-modal-mask,
+.qp-leader-help-popover,
+.qp-trade-modal-backdrop,
+.qp-trade-modal-backdrop.show,
+body:has(.qp-trade-modal-backdrop) {
+  background: rgba(232, 238, 245, 0.60) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+/* 6b) 弹窗 / 面板：深色实体 → 白色磨砂玻璃 */
+.qp-modal,
+.qp-lb-modal,
+.qp-settings-panel,
+.qp-savemgr-modal,
+.qp-tb-modal,
+.qp-mk-modal,
+.qp-inbox-confirm-dialog,
+.qp-roster-untradable-popup,
+.qp-hiring-card,
+.qp-coach-mode-popup,
+.qp-mod-pop,
+.qp-decisive-popup,
+.qp-sim-card,
+.qp-ad-overlay {
+  background: rgba(255, 255, 255, 0.94) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  color: #101317 !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.2) !important;
+  box-shadow: 0 24px 50px rgba(28, 45, 66, 0.18) !important;
+}
+
+/* 6c) 吸底 / 吸顶操作条：深色 → 白色玻璃 */
+.qp-player-btn-bar,
+.qp-mk-bottom-bar,
+.qp-roster-batch-bar,
+.qp-pk-filter,
+.qp-leg-nav,
+.qp-hero-sticky-menu {
+  background: rgba(255, 255, 255, 0.90) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  box-shadow: 0 -8px 24px rgba(28, 45, 66, 0.10) !important;
+}
+
+/* 6c-2) 球员页底部操作条（交易送出 / 比较球员 / 设为非卖球员 / 解约）
+   它是 fixed 覆盖在白色球员卡上的，上面那组"白底 + 白边"等于没有底盘，
+   整条和卡片糊在一起。这里单独给一块可见的浅色底板。 */
+.qp-player-btn-bar,
+.qp-player-btn-bar.qp-player-btn-bar-mobile {
+  background: #f2f6fb !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e9f0f8 100%) !important;
+  border-top: 1px solid rgba(28, 45, 66, 0.12) !important;
+  border-color: rgba(28, 45, 66, 0.12) !important;
+  box-shadow: 0 -10px 30px rgba(28, 45, 66, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 6c-3) 同一条操作条里，"比较球员"是 <a class="btn btn-light-bordered">，
+   另外三个是 .qp-btn。前者底色是 6% 白（≈透明），在浅色底板上就是一个白块，
+   跟旁边三个灰色按钮明显不是一套。这里统一成和 .qp-btn 相同的灰色底盘。 */
+.qp-player-btn-bar .btn-light-bordered {
+  background: rgba(16, 19, 23, 0.055) !important;
+  border: 0 !important;
+  color: var(--qp-text) !important;
+  box-shadow: none !important;
+}
+.qp-player-btn-bar .btn-light-bordered:hover {
+  background: rgba(16, 19, 23, 0.10) !important;
+  border: 0 !important;
+  color: var(--qp-text) !important;
+}
+
+/* 6c-4) 收件箱列表：原深色皮肤用的是 #e5e7eb / #f3f4f6 / #9ca3af 这类浅色字，
+   在浅色底上对比度极低（尤其 #f3f4f6 几乎不可见）。统一压深。 */
+.qp-inbox-item {
+  color: #101317 !important;
+  border-bottom-color: rgba(16, 19, 23, 0.08) !important;
+}
+.qp-inbox-item:hover { background: rgba(16, 19, 23, 0.04) !important; }
+.qp-inbox-from { color: #101317 !important; }
+.qp-inbox-preview { color: #4b535e !important; }
+.qp-inbox-trust-track { background: rgba(16, 19, 23, 0.10) !important; }
+
+/* 6d) 成就 / 徽章 */
+.qp-ach-bar { background: #eef2f7 !important; }
+.qp-ach-item.locked { background: rgba(244, 247, 251, 0.88) !important; }
+.qp-ach-item-img { background: #f3f6fa !important; }
+
+/* 6e) 零散深色角标 / 覆盖层 */
+.qp-bg-img .tier-tag { background: rgba(255, 255, 255, 0.85) !important; color: #333a44 !important; }
+.qp-bg-img::after { background: linear-gradient(180deg, transparent 20%, rgba(255, 255, 255, 0.5) 100%) !important; }
+.qp-hero-bg::after { background: none !important; }
+.qp-news-banner-team { background: rgba(255, 255, 255, 0.72) !important; color: #101317 !important; }
+.qp-upg-compare .badge { background: rgba(255, 255, 255, 0.85) !important; color: #333a44 !important; }
+.qp-upg-compare .imgw::after,
+.qp-tb-modal-compare .imgw::after { background: linear-gradient(to top, rgba(255, 255, 255, 0.85), transparent 60%) !important; }
+.qp-coach-mode-card-overlay { background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.40)) !important; }
+.qp-leg-hero { background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.88)) !important; }
+.qp-sd-legends .qp-leg-hero { background-image: linear-gradient(160deg, rgba(255, 183, 77, 0.16), rgba(255, 255, 255, 0.90)) !important; }
+.qp-cn-legends .qp-leg-hero { background-image: linear-gradient(160deg, rgba(224, 180, 60, 0.14), rgba(255, 255, 255, 0.90)) !important; }
+.qp-rv-entry {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  background-image: linear-gradient(135deg, rgba(77, 159, 255, 0.12), rgba(255, 255, 255, 0.90)) !important;
+}
+
+/* ---------- 7) 教练赛 / 战术页的 --cg-* 令牌 ---------- */
+:root,
+.qp-tactics-setup,
+.qp-tactics-watch,
+.qp-tactics-postgame {
+  --cg-bg: #eef1f5 !important;
+  --cg-bg-2: #f7f5f1 !important;
+
+  --cg-surface: rgba(255, 255, 255, 0.88) !important;
+  --cg-surface-strong: rgba(255, 255, 255, 0.96) !important;
+  --cg-line: rgba(255, 255, 255, 0.85) !important;
+
+  --cg-txt: #101317 !important;
+  --cg-txt2: #333a44 !important;
+  --cg-txt3: #4b535e !important;
+  --cg-txt-dim: #4b535e !important;
+
+  --cg-text: #101317 !important;
+  --cg-text-dim: #333a44 !important;
+  --cg-border: rgba(255, 255, 255, 0.85) !important;
+  --cg-accent: #f5a623 !important;
+
+  --cg-shadow-card: 0 10px 28px rgba(28, 45, 66, 0.10) !important;
+  --cg-tc2: #5b6472 !important;
+
+  --cg-green: #1f9d63 !important;
+  --cg-red: #d9413f !important;
+  --cg-blue: #2f7fd0 !important;
+  --cg-amber: #f5a623 !important;
+  --cg-amber2: #ff7a1a !important;
+  --cg-amber-soft: rgba(245, 166, 35, 0.16) !important;
+}
+
+/* ---------- 8) 内容照片：深色球场 → 明亮球馆 ---------- */
+/* 对阵卡内层的深色球场照片，直接隐藏，露出白色玻璃卡 */
+.mu-bg {
+  display: none !important;
+}
+
+/* 场景横幅底部的深色渐隐 → 白色渐隐 */
+.cg-scene-banner::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+}
+
+/* ---------- 9) 队标 / 图标上的黑色投影（浅色底上会变成黑晕）---------- */
+.qp-topbar-team img,
+.qp-to-head-logo,
+.qp-tm-logo img,
+.qp-btn-play-icon,
+.qp-matchup-hero .qp-matchup-logo img,
+.qp-game-card-logo-link img,
+.cg-score-team img,
+.cg-matchup .mu-side img {
+  filter: none !important;
+}
+/* 同一处还有一圈橙色发光的，也一并去掉 */
+.qp-mk-reveal-offer-logo.mine {
+  filter: none !important;
+}
+
+/* ---------- 10) 去掉“队色光晕”（深色主题的彩色投影）---------- */
+/* 对阵卡：原本用球队主题色做外发光，浅色底上呈现为红/蓝色晕 */
+.qp-hero {
+  box-shadow: 0 10px 28px rgba(28, 45, 66, 0.10) !important;
+}
+/* 选队卡：hover / 选中态的彩色外发光 → 中性投影（保留顶部队色细线做标识） */
+.qp-tm:hover,
+.qp-tm-sel {
+  box-shadow: inset 0 2px 0 0 var(--tc), 0 10px 24px rgba(28, 45, 66, 0.12) !important;
+}
+/* 卡片右上角勾选徽章的彩色光晕 */
+.qp-tm-check {
+  box-shadow: none !important;
+}
+
+/* ---------- 11) 过于透明的界面：补浅色底盘 ---------- */
+/* 存档卡：原本只有 6% 白，浅底上几乎看不见 */
+.qp-save-card {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  box-shadow: 0 8px 22px rgba(28, 45, 66, 0.10) !important;
+}
+.qp-save-card:hover {
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+/* “新建存档”虚线卡 */
+.qp-save-new {
+  background: rgba(255, 255, 255, 0.60) !important;
+  border: 1px dashed rgba(120, 132, 150, 0.45) !important;
+}
+
+/* ---------- 12) hover 反馈：原来的“提亮白”在浅底上不可见，改成浅灰 ---------- */
+.qp-table tr:hover,
+.qp-sf-table tbody tr:hover,
+.qp-standings-row:hover,
+.qp-player-row:hover,
+.qp-news-tl-entry:hover,
+.qp-inbox-preview-item:hover,
+.cg-live-stats-row:hover,
+.coach-game-qp .table tbody tr:hover,
+.coach-game-qp .cg-player-table tbody tr:hover {
+  background: rgba(16, 19, 23, 0.045) !important;
+}
+
+/* ---------- 13) 导航二级菜单：深色面板 → 白色磨砂 ---------- */
+.qp-nav-group-menu,
+.qp-nav-group-popup {
+  background: rgba(255, 255, 255, 0.94) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(22px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) !important;
+  box-shadow: 0 16px 40px rgba(28, 45, 66, 0.16) !important;
+}
+
+/* ---------- 14) 启动加载页：新版 #loading-page 自带背景，不再覆盖 ---------- */
+#loading-ovl { color: #f5a623 !important; }
+#loading-title { color: #101317 !important; }
+#loading-subtitle { color: #5b6472 !important; }
+#loading-bar-track { background: rgba(16, 19, 23, 0.08) !important; }
+#loading-status { color: #5b6472 !important; }
+#loading-percent { color: #f5a623 !important; }
+#loading-tip { color: rgba(91, 100, 114, 0.85) !important; }
+.loading-check-item { color: #8a94a6 !important; }
+.loading-check-item.active { color: #5b6472 !important; }
+.loading-check-item.done { color: #f5a623 !important; }
+.loading-check-icon { border-color: #c9d2dd !important; }
+#loading-error {
+  background: rgba(255, 77, 109, 0.08) !important;
+  border: 1px solid rgba(255, 77, 109, 0.25) !important;
+  color: #333a44 !important;
+}
+
+/* QuickPlay 加载页 */
+.qp-ld-track { background: rgba(16, 19, 23, 0.08) !important; }
+.qp-ld-fill { box-shadow: none !important; }
+.qp-ld-mono span { text-shadow: none !important; }
+
+/* ---------- 15) 传奇再临 / 龙之崛起 / 灌篮高手：卡片实心化 ---------- */
+/* 这几页原为深色皮肤，大量使用“深底上的微提亮白”(0.02~0.12)，放浅底上整页发虚 */
+
+/* 页面头部大卡 */
+.qp-leg-hero {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+}
+/* 保留各主题的色调，但改为浅色底 */
+.qp-sd-legends .qp-leg-hero {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 122, 24, 0.14), transparent 55%),
+              linear-gradient(160deg, #ffffff, #f8f4ed) !important;
+}
+.qp-cn-legends .qp-leg-hero {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, 0.16), transparent 55%),
+              linear-gradient(160deg, #ffffff, #fbf7ec) !important;
+}
+.qp-leg-hero::after { background: none !important; }
+
+/* 年代卡：保留顶部色调渐变，底色改为实心白 */
+.qp-era-card {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+}
+
+/* 年代导航 / 状态 / 标签：浅色胶囊 */
+.qp-era-state,
+.qp-era-unlock,
+.qp-leg-nav-chip,
+.qp-rv-quota,
+.qp-rv-chip,
+.qp-rv-more,
+.qp-rv-tag {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+}
+/* 选中/就绪态保留强调色，但提高不透明度 */
+.qp-leg-nav-chip.state-ready { background-color: rgba(255, 180, 60, 0.28) !important; }
+.qp-leg-nav-chip.state-awakened { background-color: rgba(60, 210, 155, 0.24) !important; }
+.qp-leg-nav-chip.state-locked { background-color: rgba(16, 19, 23, 0.04) !important; }
+.qp-leg-nav-chip.active { background-color: #ffffff !important; }
+
+/* 退役返场入口卡 */
+.qp-rv-entry {
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+}
+.qp-rv-hero,
+.qp-rv-list { background: transparent !important; }
+
+/* 球员卡（原为 rgba(0,0,0,.28) 的半透明黑底，浅色下呈灰块） */
+.qp-ep-card {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+}
+.qp-ep-ava { background-color: rgba(16, 19, 23, 0.04) !important; }
+
+/* ---------- 16) 浅底不可读的标题色 + 文字/按钮发光 ---------- */
+/* 这些标题原本是给深色底写的浅色字 */
+.qp-leg-hero-title { color: #12161c !important; }
+.qp-leg-hero-sub { color: #4b535e !important; }
+.qp-era-title { color: #12161c !important; }
+
+/* 同时它们还带一圈彩色文字发光 */
+.qp-leg-hero-title,
+.qp-leg-hero-sub,
+.qp-era-title,
+.qp-cn-legends .qp-leg-hero-title,
+.qp-sd-legends .qp-leg-hero-title,
+.qp-ld-mono span,
+.qp-ovr-elite,
+.qp-team-score-win,
+.qp-hub .qp-team-score-win,
+.qp-game-card-score-win {
+  text-shadow: none !important;
+}
+
+/* 金色渐变标题：原为 #ffd98a 太浅，改成可读的深金 */
+.qp-title-cn,
+.qp-sys-tier.cur .cn {
+  background-image: linear-gradient(120deg, #a8700c, #d99418, #a8700c) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* “查看/退役返场”按钮的蓝色发光 */
+.qp-rv-entry-btn {
+  box-shadow: none !important;
+}
+
+/* ---------- 17) 传奇 / 龙之崛起 / 灌篮高手：其余浅色文字 ---------- */
+/* 三个主题变体各自的头图标题 / 副标题 / 描述 */
+.qp-cn-legends .qp-leg-hero-title { color: #12161c !important; }
+.qp-cn-legends .qp-leg-hero-sub   { color: #8a6410 !important; }
+.qp-cn-legends .qp-leg-hero-desc  { color: #4b535e !important; }
+.qp-sd-legends .qp-leg-hero-title { color: #12161c !important; }
+.qp-sd-legends .qp-leg-hero-sub   { color: #a3540a !important; }
+.qp-sd-legends .qp-leg-hero-desc  { color: #4b535e !important; }
+
+/* 年代导航胶囊各状态文字 */
+.qp-leg-nav-chip               { color: #4b535e !important; }
+.qp-leg-nav-chip:hover         { color: #12161c !important; }
+.qp-leg-nav-chip.state-ready   { color: #8a6410 !important; }
+.qp-leg-nav-chip.state-ready:hover { color: #6f5009 !important; }
+.qp-leg-nav-chip.state-awakened { color: #15704a !important; }
+.qp-leg-nav-chip.state-awakened:hover { color: #0f5738 !important; }
+.qp-leg-nav-chip.state-locked  { color: #7a8494 !important; }
+
+/* 退役返场页 */
+.qp-rv-entry-title,
+.qp-rv-hero-title,
+.qp-rv-quota-count { color: #12161c !important; }
+.qp-rv-entry-sub,
+.qp-rv-hero-desc,
+.qp-rv-chip,
+.qp-rv-more,
+.qp-rv-quota.used { color: #5b6472 !important; }
+.qp-rv-quota,
+.qp-rv-entry-icon,
+.qp-rv-btn-offer.is-live { color: #1f5fa8 !important; }
+
+/* 球员卡 */
+.qp-ep-pot { color: #6b46c1 !important; }
+.qp-ep-skills .sk { color: #1f5fa8 !important; }
+
+/* 潜力值等级配色（原为浅金/亮绿，浅底上看不清） */
+:root .qp-root span.qp-rval-60 { color: #a8700c !important; }
+:root .qp-root span.qp-rval-70 { color: #157a4a !important; }
+:root .qp-root span.qp-rval-80 { color: #0d6b4a !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- 18) Bootstrap 白色文字类：浅底上不可见 ---------- */
+.text-white { color: #101317 !important; }
+.text-white-50 { color: rgba(16, 19, 23, 0.55) !important; }
+/* ---------- 19) 深色主题遗留的“状态色”（浅底上会浑浊）---------- */
+/* 战术确认按钮的“未选齐”暗金态 → 浅灰禁用态 */
+.tac-confirm.waiting {
+  background: rgba(16, 19, 23, 0.07) !important;
+  background-image: none !important;
+  color: #8a94a6 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+.tac-confirm.waiting:hover {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* 金色卡片头（MVP / 本节关键球员）→ 浅金 + 深字 */
+.qp-root .post-game-review .mvp-card .card-header,
+.qp-root .reveal-panel .key-player-card .card-header {
+  background: linear-gradient(90deg, #f7d98f 0%, #ffe6ae 100%) !important;
+  color: #6b4a06 !important;
+}
+/* 页面顶部场景横幅：隐藏原深色照片，改用父容器背景（content:url 在 Chromium 对 <img> 不生效） */
+img.cg-scene-img {
+  visibility: hidden !important;
+}
+img.qp-news-banner-img,
+img.qp-news-banner {
+  visibility: hidden !important;
+}
+/* 场景横幅：避开原图左侧的深色观众席，只取明亮的右下方（窗+地板），并加强白色柔光 */
+.cg-scene-banner {
+  background: url('textures/court_light.jpg') 72% 72% / cover no-repeat !important;
+}
+.cg-scene-banner::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.88) 100%) !important;
+}
+/* ---------- 20) 场景横幅：去掉照片，改纯净浅色渐变（照片深色区反复造成发黑）---------- */
+.cg-scene-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 55%, #e8eef5 100%) !important;
+  background-image: linear-gradient(135deg, #ffffff 0%, #f1f5f9 55%, #e8eef5 100%) !important;
+}
+.cg-scene-banner::after { background: none !important; }
+
+/* ---------- 21) 数据表：深色主题的浅灰字 → 深色 ---------- */
+.cg-table td {
+  color: #333a44 !important;
+  border-bottom-color: rgba(16, 19, 23, 0.07) !important;
+}
+.cg-table th {
+  color: #333a44 !important;
+  background: rgba(16, 19, 23, 0.04) !important;
+  border-bottom-color: rgba(16, 19, 23, 0.08) !important;
+}
+.cg-table td.nm { color: #101317 !important; }
+.cg-table tr.hot td.nm { color: #a8700c !important; }
+.cg-table .pos { color: #6b7280 !important; }
+/* ---------- 22) 新闻卡片：白字压白底 → 深字 ---------- */
+.qp-news-headline { color: #101317 !important; text-shadow: none !important; }
+.qp-news-body-text { color: #333a44 !important; }
+.qp-news-masthead-sub { color: #6b7280 !important; }
+.qp-news-banner-team-name { color: #101317 !important; }
+.qp-news-banner-team-region { color: #5b6472 !important; }
+.qp-news-banner-shade {
+  background: linear-gradient(to top, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.60) 100%) !important;
+}
+/* ---------- 23) 队色渐变主按钮：色浅时深字不可读 → 统一本主题橙色 ---------- */
+.qp-hiring-btn-primary {
+  background: linear-gradient(135deg, #f5a623, #ff7a1a) !important;
+  color: #1f2329 !important;
+  box-shadow: none !important;
+}
+.qp-hiring-btn-secondary {
+  background: rgba(16, 19, 23, 0.05) !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  color: #333a44 !important;
+}
+/* ---------- 24) 本节关键球员大卡（cg-key*） ---------- */
+/* .cg-key-frame::after 原本是压在球员照片上的暗角遮罩；自动生成器把它
+   当成“深色背景”刷成了 rgba(255,255,255,.93)，等于给头像盖了一张白纸，
+   照片因此看起来“透明/发虚”。这里写入手写文件，生成器会自动跳过。 */
+.cg-key-frame {
+  background: linear-gradient(180deg, #e9eef6, #dbe3ee) !important;
+  border-color: rgba(245, 166, 35, 0.35) !important;
+  box-shadow: 0 12px 30px -18px rgba(16, 19, 23, 0.28) !important;
+}
+.cg-key-frame::after { background: none !important; }
+.cg-key-frame img { opacity: 1 !important; filter: none !important; }
+.cg-key-badge { box-shadow: none !important; }
+.cg-ovl { color: #a8700c !important; text-shadow: none !important; }
+.cg-kstat .n { color: #a8700c !important; text-shadow: none !important; }
+.cg-kstat .t { color: #5b6472 !important; }
+.cg-key-name { color: #101317 !important; }
+.cg-key-pos { color: #4b535e !important; }
+.cg-key-quote {
+  color: #333a44 !important;
+  background: rgba(245, 166, 35, 0.07) !important;
+}
+/* ---------- 25) 球员实战经验积累（cg-growth*） ---------- */
+/* 该区块文字色写死在 JS 内联样式里（#e5e7eb / #f3f4f6 / #9ca3af），样式表要在
+   不丢失"名次 / 等级"语义色的前提下改不了，所以颜色在 JS 层改深
+   （见 tools/inline-color-patches.json）。这里只把卡片底做实，避免文字压在球馆照片上。 */
+.cg-growth-intro {
+  background: linear-gradient(135deg, rgba(31, 157, 99, 0.10), rgba(255, 255, 255, 0.94)) !important;
+  border: 1px solid rgba(31, 157, 99, 0.20) !important;
+}
+.cg-growth-dim-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(16, 19, 23, 0.08) !important;
+}
+/* 卡内球馆照片降到几乎不可见，不再干扰文字 */
+.cg-growth-dim-card-bg { opacity: 0.06 !important; }
+/* ---------- 26) 董事会周报 / 续约弹窗：战绩数字 ---------- */
+/* .qp-hiring-stat-value 原为 color:#fff（深色卡上的白字），浅底上完全看不见。
+   用 :not([style]) 排除"信任度"那一格——它有内联语义色（信任等级绿/黄/橙/红），
+   不能被这里盖掉。胜负拆分出的 span 由 JS 补丁（tools/inline-color-patches.json）注入。 */
+.qp-hiring-stat-value:not([style]) { color: #101317 !important; }
+.qp-wl-win { color: #1f9d63 !important; }
+.qp-wl-loss { color: #d9413f !important; }
+/* ---------- 27) 场景横幅标题：浅色横幅上的深色文字投影（黑晕）去掉 ---------- */
+.cg-scene-title { text-shadow: none !important; }
+.cg-scene-side,
+.cg-scene-side b { text-shadow: none !important; }
+/* ---------- 28) 比赛直播 / 赛前报告「战术已执行」卡 ---------- */
+/* 卡片 color:#fff 与两个标签色写死在 JS 内联样式里，已在 JS 层改深
+   （见 tools/inline-color-patches.json）；这里把卡底调成浅色，深字才立得住。 */
+.cg-watching-tactical .mb-3 {
+  background: linear-gradient(135deg, rgba(31, 157, 99, 0.10) 0%, rgba(255, 255, 255, 0.94) 100%) !important;
+  border-color: rgba(31, 157, 99, 0.24) !important;
+  color: #101317 !important;
+  text-shadow: none !important;
+}
+.cg-watching-tactical .mb-3 .fw-bold { color: #101317 !important; }
+/* ---------- 29) 战术雷达图：图例 / 轴标签 / 说明文字 ---------- */
+.tac-preview-label { color: #2a323d !important; }
+.tac-radar-legend-item { color: #2a323d !important; }
+/* SVG 的网格、轴线、轴标签颜色是 JS 内联属性，已在 JS 层改成深色
+   （见 tools/inline-color-patches.json）。这里只兜底雷达卡底色，保证深色线可见。 */
+.tac-preview-card {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(16, 19, 23, 0.10) !important;
+}
+.tac-detail-desc { color: #2a323d !important; }
+/* ---------- 30) 链接色规则误伤按钮 ---------- */
+/* .qp-root a:not(...) { color: var(--qp-accent-2) !important } 的优先级高于
+   .qp-root .btn-primary / .btn-success 的文字色，导致 <a class="btn"> 的橙字
+   压在橙色按钮底上（「开始游戏」曾整块看不见字）。这里把按钮文字色还回来。 */
+/* 必须带上与原规则相同的 :not(...) 链才够优先级（原规则 0,5,1） */
+.qp-root a.btn:not(.qp-nav-item):not(.qp-nav-group-menu-item):not(.qp-topbar-inbox):not(.qp-mobile-tabbar-item) {
+  color: #1a1206 !important;
+}
+.qp-root a.btn-danger:not(.qp-nav-item):not(.qp-nav-group-menu-item):not(.qp-topbar-inbox):not(.qp-mobile-tabbar-item) {
+  color: #ffffff !important;
+}
+/* 描边按钮原为深色主题的浅色描边，浅底上等于没有边框 */
+.qp-root a.btn-outline-light,
+.qp-root .btn-outline-light {
+  color: #333a44 !important;
+  border-color: rgba(16, 19, 23, 0.20) !important;
+}
+/* ---------- 31) 正文链接：亮橙 #ff7a1a 压白底只有 2.5:1 ---------- */
+/* 原规则 .qp-root a:not(...) 强制链接用 --qp-accent-2；这里换成深琥珀，
+   并排除按钮（按钮文字色见上一节）。 */
+.qp-root a:not(.qp-nav-item):not(.qp-nav-group-menu-item):not(.qp-topbar-inbox):not(.qp-mobile-tabbar-item):not(.btn):not([class*="qp-btn"]) {
+  color: #b45309 !important;
+}
+.qp-root a:not(.qp-nav-item):not(.qp-nav-group-menu-item):not(.qp-topbar-inbox):not(.qp-mobile-tabbar-item):not(.btn):not([class*="qp-btn"]):hover {
+  color: #92400e !important;
+}
+/* ---------- 32) 首页高亮小字 ---------- */
+.qp-nav-item-active {
+  color: #8a5a06 !important;
+  background: rgba(168, 112, 12, 0.10) !important;
+}
+.qp-hero-tag { color: #8a5a06 !important; }
+.qp-hero-tag::before,
+.qp-hero-tag::after {
+  background: linear-gradient(90deg, transparent, rgba(168, 112, 12, 0.55)) !important;
+}
+.qp-healthy { color: #147a4a !important; }
+.qp-badge-red { color: #b3261e !important; }
+.qp-btn-ghost:hover:not(:disabled) { color: #8a5a06 !important; }
+/* ---------- 33) 其余「深色主题强调色」在浅底上的可读性 ---------- */
+.qp-cl-progress .qp-progress-pct { color: #0f766e !important; }
+.qp-tb-hero .ovl,
+.qp-pc-nm:hover,
+.qp-pc-pos,
+.qp-pc-skills .sk.hot,
+.qp-pc-actions .ab2.primary,
+.qp-mk-prompt-title,
+.qp-mk-name:hover,
+.qp-mk-pos,
+.qp-mk-badge-mine,
+.qp-decisive-title,
+.qp-pir-value.gold,
+.text-yellow { color: #a8700c !important; }
+.qp-pc-rate .rt .n.ovr-md,
+.qp-pc-pt button.on.l1,
+.qp-btn.warn,
+.qp-mk-modal-adjust-pct { color: #8a5a06 !important; }
+.qp-playoff-countdown-warn,
+.qp-game-card-round-label,
+.qp-rank-countdown-warn { color: #a35200 !important; }
+.qp-bg-effect { color: #2f6f9e !important; }
+.qp-bg-effect b { color: #1f5f8f !important; }
+.qp-hub .qp-team-score-win { color: #147a4a !important; }
+.qp-mk-modal-adjust-btn { color: #333a44 !important; }
+.qp-mk-modal-opt-tag { color: #147a4a !important; }
+.qp-mk-modal-opt-tag.current { color: #a8700c !important; }
+.watch { color: #5b6472 !important; }
+.watch-active-4 { color: #8a5a06 !important; }
+.watch-active-7 { color: #0b6f9e !important; }
+/* ---------- 34) 阵容页 / 自由市场：小字号强调色 ---------- */
+.qp-tb-hero .ovl,
+.qp-pc-actions .ab2.primary { color: #8a5a06 !important; }
+:root .qp-pc-pt button.on.l0 { color: #b3261e !important; }
+:root .qp-pc-pt button.on.l1 { color: #8a5a06 !important; }
+:root .qp-pc-pt button.on.l2 { color: #147a4a !important; }
+:root .qp-pc-pt button.on.l3 { color: #1f6bb8 !important; }
+:root .qp-pc-rate .rt .n.pot,
+:root .qp-to-pl .qp-to-pl-rats .pot { color: #1f6bb8 !important; }
+:root .qp-mk-rate .rt .n.pot { color: #6b46c1 !important; }
+.qp-nav-group-btn:hover { color: #8a5a06 !important; }
+/* ---------- 35) 球员页：能力值分档色 / 当前页签 ---------- */
+.qp-player-tab-active {
+  color: #8a5a06 !important;
+  border-bottom-color: #8a5a06 !important;
+}
+:root .qp-root span.qp-rval-90 { color: #0b6f9e !important; }
+:root .qp-root span.qp-rval-80 { color: #0b7a45 !important; }
+:root .qp-root span.qp-rval-70 { color: #2f7d45 !important; }
+:root .qp-root span.qp-rval-60 { color: #8a5a06 !important; }
+.qp-btn.danger { color: #b3261e !important; }
+/* ---------- 36) 导航分组高亮 / 赛程日期 ---------- */
+.qp-nav-group-active .qp-nav-group-btn {
+  color: #8a5a06 !important;
+  background: rgba(138, 90, 6, 0.10) !important;
+}
+.qp-schedule-nav-day-progress { color: #8a5a06 !important; }
+/* ---------- 37) 财务 / 设施页：橙色金额与赛程类强调文字 ---------- */
+.qp-fn-ov-item .vl.cash,
+.qp-fn-cash-amt,
+.qp-fn-op-note b,
+.qp-bg-cost b,
+.qp-achlog-row .vl.up,
+.qp-honor-item .vl.up { color: #8a5a06 !important; }
+/* ---------- 38) 成就 / 教练积分 ---------- */
+.qp-achscore-main .vl.gold { color: #8a5a06 !important; }
+.qp-title-next b { color: #8a5a06 !important; }
+/* ---------- 39) 自由市场 ---------- */
+.qp-mk-pos-btn.active { color: #1a1206 !important; }
+:root .qp-mk-mood .n { color: #147a4a !important; }
+.qp-mk-approval-amt { color: #8a5a06 !important; }
+.qp-mk-btn-offer:disabled,
+.qp-mk-btn-offer[disabled] {
+  color: #6b7280 !important;
+  opacity: 0.85 !important;
+}
+/* ---------- 40) 开赛界面：去掉 GM 字母与外围圆环 ---------- */
+.qp-ld-mono { display: none !important; }
+/* ---------- 43) 场景横幅：去掉那层渐变底盘 ---------- */
+.cg-scene-banner {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+/* ---------- 44) 收件箱列表：白色底盘 + 黑色正文 ---------- */
+:root .qp-inbox-mobile-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(16, 19, 23, 0.06) !important;
+}
+:root .qp-inbox-mobile-item-unread {
+  background: #fffaf0 !important;
+  border-color: rgba(168, 112, 12, 0.22) !important;
+}
+.qp-inbox-mobile-item-from,
+.qp-inbox-mobile-item-preview,
+.qp-inbox-mobile-item-meta { color: #101317 !important; }
+:root .qp-inbox-item {
+  background: #ffffff !important;
+  color: #101317 !important;
+}
+:root .qp-inbox-item:hover { background: #f7f8fa !important; }
+.qp-inbox-item-from,
+.qp-inbox-item-preview,
+.qp-inbox-item-snippet,
+.qp-inbox-preview { color: #101317 !important; }
+/* ---------- 45) 信件详情底部「← 上一页 / 收件箱」 ---------- */
+/* :not(#..) 只是提权，用来压过通用链接色规则（正文链接统一深琥珀） */
+:root .qp-message > .d-flex > a:not(#qp-msg-nav) {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  color: #101317 !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.05) !important;
+}
+:root .qp-message > .d-flex > a:not(#qp-msg-nav):hover {
+  background: #fffdf7 !important;
+  border-color: rgba(168, 112, 12, 0.45) !important;
+  color: #8a5a06 !important;
+}
+/* ---------- 46) 交易谈判弹层：深色主题 -> 浅色 ---------- */
+html body.qp-body-dark .qp-trade-modal .modal-content {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  color: #101317 !important;
+  box-shadow: 0 30px 80px -20px rgba(16, 19, 23, 0.35) !important;
+}
+.qp-trade-modal-header { border-bottom: 1px solid rgba(16, 19, 23, 0.08) !important; }
+.qp-trade-modal-footer { border-top: 1px solid rgba(16, 19, 23, 0.08) !important; }
+.qp-trade-modal-header .btn-close { filter: none !important; opacity: 0.65 !important; }
+.qp-trade-modal-team-name,
+.qp-trade-negotiation-player-name { color: #101317 !important; }
+.qp-trade-modal-vs,
+.qp-trade-negotiation-player-salary,
+.qp-trade-negotiation-pick,
+.qp-trade-negotiation-section-label,
+.qp-trade-negotiation-ovr-team { color: #4b535e !important; }
+.qp-trade-negotiation-player-pos {
+  color: #333a44 !important;
+  background: rgba(16, 19, 23, 0.06) !important;
+}
+.qp-trade-negotiation-player-ovr { color: #a8700c !important; }
+.qp-trade-negotiation-section-in {
+  background: rgba(20, 122, 74, 0.08) !important;
+  border-left-color: #147a4a !important;
+}
+.qp-trade-negotiation-section-out {
+  background: rgba(179, 38, 30, 0.07) !important;
+  border-left-color: #b3261e !important;
+}
+.qp-trade-negotiation-ovr-summary { border-color: rgba(16, 19, 23, 0.08) !important; }
+.qp-trade-negotiation-ovr-val { color: #101317 !important; }
+.qp-trade-negotiation-ovr-item.up .qp-trade-negotiation-ovr-delta { color: #147a4a !important; }
+.qp-trade-negotiation-ovr-item.down .qp-trade-negotiation-ovr-delta { color: #b3261e !important; }
+.qp-trade-negotiation-feedback {
+  background: #f7f8fa !important;
+  border: 1px solid rgba(16, 19, 23, 0.08) !important;
+  backdrop-filter: none !important;
+}
+.qp-trade-negotiation-feedback-header { color: #333a44 !important; }
+.qp-trade-negotiation-feedback-text { color: #101317 !important; }
+.qp-trade-negotiation-warning {
+  color: #8a5a06 !important;
+  background: rgba(168, 112, 12, 0.10) !important;
+  border-color: rgba(168, 112, 12, 0.25) !important;
+}
+:root .qp-trade-modal-footer .qp-btn-ghost,
+:root .qp-trade-modal-footer .qp-btn-subtle {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.16) !important;
+  color: #101317 !important;
+  box-shadow: none !important;
+}
+:root .qp-trade-modal-footer .qp-btn-ghost:hover:not(:disabled),
+:root .qp-trade-modal-footer .qp-btn-subtle:hover:not(:disabled) {
+  background: #f7f8fa !important;
+  border-color: rgba(168, 112, 12, 0.45) !important;
+  color: #8a5a06 !important;
+}
+/* 「确认交易」：金色主按钮（无红色发光） */
+:root .qp-trade-modal-footer .qp-btn-primary {
+  background: linear-gradient(135deg, #f0c14b 0%, #dfa72b 100%) !important;
+  border: 1px solid rgba(176, 130, 18, 0.55) !important;
+  color: #241a05 !important;
+  box-shadow: none !important;
+}
+:root .qp-trade-modal-footer .qp-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f5cd68 0%, #e6b23c 100%) !important;
+  color: #241a05 !important;
+  box-shadow: none !important;
+}
+:root .qp-trade-modal-footer .qp-btn-primary:focus,
+:root .qp-trade-modal-footer .qp-btn-primary:active {
+  box-shadow: none !important;
+}
+:root .qp-trade-modal-footer .qp-btn-primary:disabled {
+  background: linear-gradient(135deg, #f0c14b 0%, #dfa72b 100%) !important;
+  color: #241a05 !important;
+  opacity: 0.55 !important;
+}
+/* 窄屏下三个按钮等分，避免「取消」被挤出弹层 */
+@media (max-width: 520px) {
+  :root .qp-trade-modal-footer {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  :root .qp-trade-modal-footer .qp-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    height: 38px !important;
+    font-size: 0.82rem !important;
+    white-space: nowrap;
+  }
+}
+/* ---------- 47) 半透明底盘统一做实 ---------- */
+:root {
+  --qp-surface: #ffffff !important;
+  --qp-surface-2: #fbfcfe !important;
+  --qp-surface-strong: #ffffff !important;
+}
+:root .qp-fn-ov-item {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  border-color: rgba(16, 19, 23, 0.08) !important;
+}
+:root .qp-mk-prompt {
+  background: #fff8ec !important;
+  border-color: rgba(168, 112, 12, 0.28) !important;
+}
+.qp-mk-prompt-title { color: #8a5a06 !important; }
+:root .qp-mk-approval-card {
+  background: #fff8ec !important;
+  border: 1px solid rgba(168, 112, 12, 0.22) !important;
+}
+:root .qp-redraft-card {
+  background: #fff8ec !important;
+  border: 1px solid rgba(168, 112, 12, 0.22) !important;
+  backdrop-filter: none !important;
+}
+.qp-enter-draft-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.16) !important;
+  color: #101317 !important;
+}
+/* 抽签按钮：确保任何容器里都是实心橙色且无发光 */
+body .btn-success {
+  background: var(--qp-accent-2) !important;
+  border-color: var(--qp-accent-2) !important;
+  color: #1a1206 !important;
+  box-shadow: none !important;
+}
+/* ---------- 41) 伤病报告「申请封闭治疗」按钮：浅蓝字压浅蓝底 ---------- */
+.qp-ad-btn {
+  color: #1f6bb8 !important;
+  background: rgba(77, 159, 255, 0.10) !important;
+  border-color: rgba(31, 107, 184, 0.45) !important;
+}
+.qp-ad-btn:disabled {
+  color: #4b535e !important;
+  border-color: rgba(16, 19, 23, 0.18) !important;
+  opacity: 0.7 !important;
+}
+.qp-ad-btn.cg-inj-ad.done {
+  color: #147a4a !important;
+  background: rgba(20, 122, 74, 0.09) !important;
+  border-color: rgba(20, 122, 74, 0.35) !important;
+  opacity: 0.9 !important;
+}
+/* ---------- 42) 战术选择弹窗：选项区与「取消」加托盘 ---------- */
+:root .tac-picker-popup {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  box-shadow: 0 24px 60px rgba(16, 19, 23, 0.28) !important;
+}
+:root .tac-picker-popup-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(16, 19, 23, 0.08) !important;
+  padding-right: 96px !important;
+}
+/* 「取消」移到右上角（原来在底部栏） */
+:root .tac-picker-popup-header .tac-picker-cancel {
+  position: absolute !important;
+  top: 11px !important;
+  right: 13px !important;
+  margin: 0 !important;
+  padding: 6px 16px !important;
+  font-size: 0.82rem !important;
+  z-index: 2;
+}
+:root .tac-picker-popup-tag.off {
+  color: #0b7a45 !important;
+  background: rgba(11, 122, 69, 0.10) !important;
+  border-color: rgba(11, 122, 69, 0.30) !important;
+}
+:root .tac-picker-popup-tag.def {
+  color: #1f6bb8 !important;
+  background: rgba(47, 111, 176, 0.10) !important;
+  border-color: rgba(47, 111, 176, 0.30) !important;
+}
+:root .tac-picker-popup-hint { color: #4b535e !important; }
+/* 托盘本体：选项区 */
+:root .tac-picker-popup-body {
+  margin: 12px 14px 14px !important;
+  padding: 14px !important;
+  background: #f4f6f9 !important;
+  border: 1px solid rgba(16, 19, 23, 0.08) !important;
+  border-radius: 14px !important;
+}
+:root .tac-picker-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.04) !important;
+}
+:root .tac-picker-item:hover:not(.locked) {
+  border-color: rgba(168, 112, 12, 0.45) !important;
+  background: #ffffff !important;
+}
+:root .tac-picker-item.selected {
+  border-color: #c99a52 !important;
+  background: #fff8ec !important;
+  box-shadow: 0 2px 12px rgba(168, 112, 12, 0.14) !important;
+}
+:root .tac-picker-item.selected .tac-picker-item-name { color: #8a5a06 !important; }
+:root .tac-picker-item-fit.tac-hi { color: #0b7a45 !important; }
+:root .tac-picker-item-fit.tac-mid { color: #a8700c !important; }
+:root .tac-picker-item-fit.tac-lo,
+:root .tac-picker-item-locked { color: #b3261e !important; }
+:root .tac-picker-item-check { color: #a8700c !important; }
+/* 托盘本体：底部取消栏 */
+:root .tac-picker-popup-footer {
+  margin: 10px 14px 14px !important;
+  padding: 10px 12px !important;
+  background: #f4f6f9 !important;
+  border: 1px solid rgba(16, 19, 23, 0.08) !important;
+  border-top: 1px solid rgba(16, 19, 23, 0.08) !important;
+  border-radius: 14px !important;
+}
+:root .tac-picker-cancel {
+  background: #ffffff !important;
+  color: #333a44 !important;
+  border: 1px solid rgba(16, 19, 23, 0.16) !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.05) !important;
+}
+:root .tac-picker-cancel:hover {
+  color: #8a5a06 !important;
+  border-color: rgba(168, 112, 12, 0.45) !important;
+}
+/* 48. 阵容页：控件与分区标题底盘改为不透明 */
+:root .qp-roster-controls {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.04) !important;
+}
+:root .qp-roster-controls .qp-btn,
+:root .qp-roster-controls .qp-btn.qp-btn-ghost {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+}
+:root .qp-roster-controls .qp-btn:hover:not(:disabled) {
+  background: #e9edf2 !important;
+  border-color: rgba(168, 112, 12, 0.45) !important;
+  color: #8a5a06 !important;
+}
+:root .qp-roster-toggle {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  border-radius: 999px !important;
+  padding: 3px 12px 3px 6px !important;
+}
+:root .qp-roster-toggle-label {
+  color: #1d232b !important;
+}
+:root .qp-roster-toggle-slider {
+  background: #d6dbe2 !important;
+}
+:root .qp-roster-toggle-slider::after {
+  background: #ffffff !important;
+}
+:root .qp-roster-toggle input:checked + .qp-roster-toggle-slider {
+  background: #e59a2b !important;
+}
+:root .qp-roster-section-title .cnt {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  color: #333a44 !important;
+}
+:root .qp-roster-section-title {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  border-radius: 12px !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.04) !important;
+}
+
+/* 49. 门徒页 / 配对弹窗：可读性与去红影 */
+/* 「选为门徒」是内联 accent 按钮，明亮主题把它压成了浅灰底 + 白字 */
+:root .qp-training-container .qp-btn[style*="--qp-accent"] {
+  background: linear-gradient(135deg, #f0c14b 0%, #dfa72b 100%) !important;
+  color: #241a05 !important;
+  border: 1px solid rgba(176, 130, 18, 0.55) !important;
+  box-shadow: none !important;
+}
+:root .qp-training-container .qp-btn[style*="--qp-accent"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f5cb5c 0%, #e6b038 100%) !important;
+}
+/* 配对弹窗底部：取消 / 确认安排 */
+:root .qp-compare-popup-footer .qp-btn-ghost {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+}
+:root .qp-compare-popup-footer .qp-btn-primary {
+  background: linear-gradient(135deg, #f0c14b 0%, #dfa72b 100%) !important;
+  border: 1px solid rgba(176, 130, 18, 0.55) !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+}
+:root .qp-compare-popup-footer .qp-btn-primary:disabled {
+  opacity: 1 !important;
+  background: #eef0f3 !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+}
+:root .qp-compare-popup-footer .qp-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f5cb5c 0%, #e6b038 100%) !important;
+}
+@media (max-width: 560px) {
+  :root .qp-compare-popup-footer {
+    flex-wrap: wrap !important;
+  }
+  :root .qp-compare-popup-footer .qp-trade-picker-count {
+    flex: 1 1 100% !important;
+    margin-bottom: 8px !important;
+  }
+  :root .qp-compare-popup-footer .qp-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* 50. 门徒特训 / 财务设施卡片：名称移到图片外，避免与图片颜色相近 */
+:root .qp-disciple-training-grid .qp-bg-card,
+:root .qp-fn-budget-grid .qp-bg-card {
+  padding-top: 32px !important;
+  position: relative !important;
+}
+:root .qp-disciple-training-grid .qp-bg-img,
+:root .qp-fn-budget-grid .qp-bg-img {
+  overflow: visible !important;
+}
+:root .qp-disciple-training-grid .qp-bg-img .bname,
+:root .qp-fn-budget-grid .qp-bg-img .bname {
+  top: auto !important;
+  bottom: calc(100% + 7px) !important;
+  left: 14px !important;
+  color: #101317 !important;
+  text-shadow: none !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  z-index: 3 !important;
+}
+
+/* 51. 通知弹窗：浅色主题底盘 + 底部总底盘 + 右上角关闭 */
+:root .notification-container {
+  position: fixed !important;
+  right: 8px !important;
+  left: auto !important;
+  bottom: 16px !important;
+  z-index: 2000 !important;
+  display: none;
+  width: min(320px, calc(100vw - 16px)) !important;
+  padding: 34px 10px 10px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(12, 20, 32, 0.18) !important;
+  pointer-events: none !important;
+}
+:root .notification-container.qp-notif-open {
+  display: block !important;
+}
+@media (max-width: 767px) {
+  :root .notification-container {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    bottom: calc(66px + env(safe-area-inset-bottom)) !important;
+  }
+}
+:root .notification-container ul {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  pointer-events: none !important;
+}
+:root .notification-container li {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+:root .notification-container li + li {
+  margin-top: 8px !important;
+}
+:root .notification {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.10) !important;
+  border-radius: 10px !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
+}
+:root .notification strong {
+  color: #333a44 !important;
+  font-weight: 700 !important;
+}
+:root .notification-danger {
+  background: #fff5f4 !important;
+  border-color: rgba(179, 38, 30, 0.22) !important;
+  color: #1d232b !important;
+}
+:root .notification-danger strong {
+  color: #b3261e !important;
+}
+:root .notification-primary {
+  background: #f2f7ff !important;
+  border-color: rgba(31, 107, 184, 0.22) !important;
+  color: #1d232b !important;
+}
+:root .notification-primary strong {
+  color: #1f6bb8 !important;
+}
+:root .notification a,
+:root .notification a:hover {
+  color: #b45309 !important;
+}
+:root .notification .notification-close {
+  float: right !important;
+  margin: -2px -4px 0 8px !important;
+  padding: 0 4px !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #6b7280 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+}
+:root .notification .notification-close:hover {
+  color: #101317 !important;
+  background: rgba(16, 19, 23, 0.06) !important;
+}
+:root .notification-close-all {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  bottom: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  color: #4b535e !important;
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+:root .notification-close-all:hover {
+  color: #101317 !important;
+  background: #e9edf2 !important;
+}
+
+/* 52. 选秀抽签「开始抽签」：实色底盘 + 去红影 */
+:root .qp-draft-lottery-page .qp-btn-primary {
+  background: linear-gradient(135deg, #f0c14b 0%, #dfa72b 100%) !important;
+  border: 1px solid rgba(176, 130, 18, 0.55) !important;
+  color: #241a05 !important;
+  box-shadow: none !important;
+}
+:root .qp-draft-lottery-page .qp-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f5cb5c 0%, #e6b038 100%) !important;
+}
+:root .qp-draft-lottery-page .qp-btn-primary:disabled {
+  opacity: 1 !important;
+  background: #eef0f3 !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  color: #1d232b !important;
+  box-shadow: none !important;
+}
+
+/* 53. 抽签结果页「进入选秀，开始选人」：实色底盘 */
+:root .qp-enter-draft-btn {
+  background: #ffffff !important;
+  border: 1px solid rgba(16, 19, 23, 0.16) !important;
+  color: #1d232b !important;
+  box-shadow: 0 2px 10px rgba(12, 20, 32, 0.10) !important;
+}
+:root .qp-enter-draft-btn:hover:not(:disabled) {
+  background: #f2f4f7 !important;
+  border-color: rgba(168, 112, 12, 0.45) !important;
+  color: #8a5a06 !important;
+}
+
+/* 54. 选秀三甲徽章：状元/榜眼/探花改为白字 */
+:root .qp-draft-grid-top3 > button > div:first-child {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 55. 声望未达弹窗：文字可读性 + 广告唤醒 + 次级按钮底盘 */
+:root .qp-mod-value {
+  color: #1d232b !important;
+}
+:root .qp-mod-note {
+  color: #4b535e !important;
+}
+:root .qp-mod-label {
+  color: #5b6470 !important;
+}
+:root .qp-mod-ovl {
+  color: #a8700c !important;
+}
+:root .qp-mod-actions {
+  flex-wrap: wrap !important;
+}
+:root .qp-mod-btn-ad {
+  flex: 1 1 100% !important;
+  background: linear-gradient(135deg, #5aa7f7 0%, #2f7fe0 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(31, 107, 184, 0.55) !important;
+}
+:root .qp-mod-btn-ad:hover {
+  box-shadow: none !important;
+  transform: translateY(-1px) !important;
+}
+:root .qp-mod-btn-ghost {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  color: #1d232b !important;
+}
+:root .qp-mod-btn-ghost:hover {
+  background: #e9edf2 !important;
+  box-shadow: none !important;
+}
+
+/* 56. 通用确认弹窗（再想想 / 取消）：实色底盘 */
+:root body > div[style*="z-index: 100001"] div[style*="display: flex"][style*="gap: 10px"] > button:first-child {
+  background: #f2f4f7 !important;
+  border: 1px solid rgba(16, 19, 23, 0.14) !important;
+  color: #1d232b !important;
+}
+:root body > div[style*="z-index: 100001"] div[style*="display: flex"][style*="gap: 10px"] > button:first-child:hover:not(:disabled) {
+  background: #e9edf2 !important;
+}
+
+/* 57. 续约合同方案：每行加浅色底盘 */
+:root .qp-mk-modal-options {
+  gap: 8px !important;
+}
+:root .qp-mk-modal-option {
+  background: #f6f8fa !important;
+  border: 1px solid rgba(16, 19, 23, 0.12) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 1px 2px rgba(16, 19, 23, 0.04) !important;
+}
+:root .qp-mk-modal-option:hover:not(.disabled) {
+  background: #fff7e6 !important;
+  border-color: rgba(245, 166, 35, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(168, 112, 12, 0.10) !important;
+}
+:root .qp-mk-modal-option.selected {
+  background: #fff3dc !important;
+  border-color: #e29b1f !important;
+  box-shadow: 0 0 0 1px rgba(226, 155, 31, 0.45) !important;
+}
+:root .qp-mk-modal-option.disabled {
+  background: #f1f3f5 !important;
+  border-color: rgba(16, 19, 23, 0.08) !important;
+  opacity: 0.55 !important;
+}
